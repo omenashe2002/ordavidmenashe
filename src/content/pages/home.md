@@ -7,6 +7,10 @@ buttonText: "Read my writing"
 buttonLink: "/writing/"
 linkText: "Get in touch"
 linkLink: "/contact/"
+quote: "I mean that it writes the likely sentence, and a voice is made of unlikely ones."
+quoteTitle: "The Age of Human Obsolescence"
+quoteLink: "/writing/newsletter/2026-11-23/"
+quoteDate: "November 23, 2026"
 credentials:
   - label: "Fordham Law"
     text: "J.D. expected May 2027"
@@ -18,4 +22,4 @@ credentials:
     text: "Harvey"
 ---
 
-I am a third-year law student at Fordham Law. I write long-form analysis, and a weekly newsletter, on how courts, regulators, and code assign accountability.
+I am a third-year law student at Fordham Law.<sup>1</sup> I write long-form analysis,<sup>2</sup> and a weekly newsletter, on how courts, regulators, and code assign accountability.<sup>3</sup>

@@ -11,15 +11,15 @@ The site is built with Astro, a tool that turns text files into ordinary web pag
 
 ## Typefaces
 
-The text is set in EB Garamond, a revival of the sixteenth-century Garamond types. Labels, dates, and buttons are set in Instrument Sans. Both are free under the SIL Open Font License, and both are served from this site, not from a third party. The charts and the simulator in the paper *Who Pays When the Agent Pays?* keep the typefaces they were designed with, Newsreader and IBM Plex, which are also free under that license and also served from this site.
+The text is set in Newsreader, a serif made for reading on screens, in the size that suits each use. Dates, tags, buttons, and the menu are set in Hanken Grotesk, a plain sans-serif. Both are free under the SIL Open Font License, and both are served from this site, not from a third party. The charts and the simulator in the paper *Who Pays When the Agent Pays?* also use IBM Plex, which is free under that license and also served from this site.
 
 ## Color
 
-A warm paper tone, ink, and one copper accent, used only for links and things you can press. There is a dark version, which follows your device unless you choose Light or Dark at the bottom of any page.
+Ink on a clean white page, one cobalt blue for links and the colored bands, and a small touch of burnt orange for footnote marks and the first-place note. There are no gradients, shadows, or rounded corners. There is a dark version, which follows your device unless you choose Light or Dark at the bottom of any page.
 
 ## Privacy
 
-This site sets no cookies and shows no advertising. Visits are counted with Vercel Web Analytics, which does not use cookies and does not follow you to other sites. If you subscribe to the weekly newsletter, If Only I Knew, it is sent through Buttondown, and nothing is shared with Buttondown until you submit your email address.
+This site sets no cookies and shows no advertising. The pictures on the Videos page are copied onto this site when it is built, so your browser does not contact YouTube until you press play. Visits are counted with Vercel Web Analytics, which does not use cookies and does not follow you to other sites. If you subscribe to the weekly newsletter, If Only I Knew, it is sent through Buttondown, and nothing is shared with Buttondown until you submit your email address.
 
 ## Source
 

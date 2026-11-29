@@ -11,15 +11,17 @@ const { groups = [], details = [], updated } = page.data;
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description} wide structuredData={[personSchema(Astro.site!)]}>
+<BaseLayout title={page.data.title} description={page.data.description} wide menuPath="/about/" structuredData={[personSchema(Astro.site!)]}>
   <div class="experience-page">
-    <h1>{page.data.title}</h1>
-    <div class="xp-intro">
-      {Intro && <div class="xp-lede"><Intro /></div>}
-      <p class="xp-actions" data-pagefind-ignore>
-        <button class="text-button" type="button" data-print data-needs-js hidden>Print or save as PDF</button>
+    <div class="xp-head">
+      <div class="xp-head-text">
+        <h1>{page.data.title}</h1>
+        {Intro && <div class="lead"><Intro /></div>}
+      </div>
+      <div class="xp-actions" data-pagefind-ignore>
         {updated && <span class="xp-updated">Updated {updated}</span>}
-      </p>
+        <button class="outline-button" type="button" data-print data-needs-js hidden>Print or save as PDF</button>
+      </div>
     </div>
     {
       groups.map((group) => (
@@ -28,10 +30,13 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
           <ul class="xp-list">
             {group.entries.map((entry) => (
               <li class="xp-entry">
-                <p class="xp-dates">{entry.dates}</p>
+                <p class="xp-dates">
+                  <span>{entry.dates}</span>
+                  {entry.place && <><br />{entry.place}</>}
+                </p>
                 <div class="xp-what">
                   <h3>{entry.href ? <a href={entry.href}>{entry.name}</a> : entry.name}</h3>
-                  {(entry.role || entry.place) && <p class="xp-role">{[entry.role, entry.place].filter(Boolean).join(' · ')}</p>}
+                  {entry.role && <p class="xp-role">{entry.role}</p>}
                   {entry.points && entry.points.length > 0 && (
                     <ul class="xp-points">
                       {entry.points.map((point) => <li>{point}</li>)}
@@ -46,17 +51,14 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
     }
     {
       details.length > 0 && (
-        <section class="xp-group" aria-labelledby="xp-more">
-          <h2 class="section-head" id="xp-more">Certifications, skills and interests</h2>
-          <dl class="xp-details">
-            {details.map((item) => (
-              <div>
-                <dt>{item.label}</dt>
-                <dd>{item.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <dl class="xp-details">
+          {details.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </dl>
       )
     }
   </div>

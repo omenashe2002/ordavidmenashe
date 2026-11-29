@@ -5,15 +5,13 @@ import { SITE } from '../../site';
 
 // "https://www.linkedin.com/in/name" is shown as "linkedin.com/in/name".
 const linkedinLabel = SITE.linkedin.replace(/^https?:\/\/(www\.)?/, '');
-const hasSignup = SITE.newsletter.trim() !== ''; // already checked at build time by checkSiteSettings()
 ---
 
-<BaseLayout title="Contact" description="How to reach Or Menashe." wide inlineSignup>
-  <div class:list={['contact-page', { 'has-signup': hasSignup }]}>
+<BaseLayout title="Contact" description="How to reach Or Menashe." wide>
+  <div class="contact-page">
     <h1>Contact</h1>
-    <div class="contact-grid">
-      <section aria-labelledby="direct-title">
-        <h2 id="direct-title" class="section-head">Get in touch</h2>
+    <div class="contact-layout">
+      <div class="contact-main">
         <p class="contact-note">
           Write to me about my research, about speaking or collaborating, or about an idea worth discussing. I read every message and usually reply within a few days.
         </p>
@@ -30,8 +28,8 @@ const hasSignup = SITE.newsletter.trim() !== ''; // already checked at build tim
             <dd><a href={SITE.linkedin} rel="noopener">{linkedinLabel}</a></dd>
           </div>
         </dl>
-      </section>
-      <NewsletterSignup id="contact-signup" heading={SITE.newsletterName} />
+      </div>
+      <NewsletterSignup id="contact-signup" />
     </div>
   </div>
 </BaseLayout>

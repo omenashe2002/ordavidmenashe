@@ -3,10 +3,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site';
 import '../styles/global.css';
-// Ask the browser to fetch the main font immediately, so text appears in Garamond without a flash.
-import garamondRoman from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url';
-import garamondItalic from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2?url';
-import instrumentSans from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+// Ask the browser to fetch the main fonts immediately, so text appears in Newsreader and Hanken Grotesk without a flash.
+import newsreaderRoman from '@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url';
+import hankenGrotesk from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -31,8 +30,6 @@ interface Props {
   tags?: readonly string[];
   /** Facts about the page for search engines (schema.org), written out as JSON. */
   structuredData?: Record<string, unknown>[];
-  /** True on pages that already show a newsletter signup, so the footer does not show a second one. */
-  inlineSignup?: boolean;
   /** Whether site search covers this page, and the kind of page it is called in the results. */
   searchable?: boolean;
   searchKind?: string;
@@ -53,7 +50,6 @@ const {
   noindex = false,
   tags = [],
   structuredData = [],
-  inlineSignup = false,
   searchable = true,
   searchKind = 'Page',
   menuPath,
@@ -87,8 +83,8 @@ const jsonLd = structuredData.map((item) => JSON.stringify(item).replace(/</g, '
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch (error) {}
     </script>
-    <meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)" />
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -127,9 +123,8 @@ const jsonLd = structuredData.map((item) => JSON.stringify(item).replace(/</g, '
         </>
       )
     }
-    <link rel="preload" href={garamondRoman} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={garamondItalic} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={instrumentSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderRoman} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hankenGrotesk} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -145,7 +140,7 @@ const jsonLd = structuredData.map((item) => JSON.stringify(item).replace(/</g, '
         )
       }
     </main>
-    <Footer showSignup={!inlineSignup} />
+    <Footer />
     <script>
       import '../scripts/previews';
     </script>

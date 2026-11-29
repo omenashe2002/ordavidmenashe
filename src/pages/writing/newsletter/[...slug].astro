@@ -36,7 +36,6 @@ const path = `/writing/newsletter/${issue.id}/`;
   imageAlt={`${issue.data.title}, from ${SITE.newsletterName}, the weekly newsletter by Or Menashe`}
   structuredData={[articleSchema(issue, Astro.site!, path, `/og/newsletter/${issue.id}.png`), personSchema(Astro.site!)]}
   wide
-  inlineSignup
 >
   <ArticleBody
     title={issue.data.title}
@@ -54,6 +53,6 @@ const path = `/writing/newsletter/${issue.id}/`;
     backLabel="All issues"
   >
     <Content />
-    <NewsletterSignup slot="after" id="issue-signup" blurb="Get each issue by email. It is free, and you can unsubscribe at any time." />
+    <NewsletterSignup slot="after" id="issue-signup" />
   </ArticleBody>
 </BaseLayout>

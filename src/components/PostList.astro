@@ -1,36 +1,63 @@
 ---
-import Tags from './Tags.astro';
-import { formatDate, readingMinutes, STATUS_LABEL, type Post } from '../lib/posts';
+import Entry from './Entry.astro';
+import { formatDate, readingMinutes, type Post } from '../lib/posts';
 import type { Issue } from '../lib/issues';
 
+/**
+ * A list of writing or of newsletter issues.
+ *   "entry": each piece as a row with its title, description and note, and the date and topics beside it (articles).
+ *   "issue": each issue as a row with the date and topics at the left and the title and description beside them.
+ *   "row": each piece as one line that is a link: the date, the title and the topics (short lists, such as "more to read").
+ */
 interface Props {
   posts: (Post | Issue)[];
   /** Heading level for each title: 2 on pages whose main title is an h1, 3 under a section heading. */
   level?: 2 | 3;
   /** Where the entries live: articles are under /writing/, newsletter issues under /writing/newsletter/. */
   basePath?: string;
+  variant?: 'entry' | 'issue' | 'row';
 }
-const { posts, level = 2, basePath = '/writing/' } = Astro.props;
+const { posts, level = 2, basePath = '/writing/', variant = basePath === '/writing/' ? 'entry' : 'issue' } = Astro.props;
 const Heading = level === 3 ? 'h3' : 'h2';
+const date = (post: Post | Issue) => post.data.date.toISOString().slice(0, 10);
 ---
 
-<ol class="post-list" data-pagefind-ignore>
-  {
-    posts.map((post) => (
-      <li>
-        <p class="post-when">
-          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
-          <span>{readingMinutes(post.body)} min read</span>
-          {'status' in post.data && post.data.status && <span class="post-status">{STATUS_LABEL[post.data.status]}</span>}
-        </p>
-        <div class="post-what">
-          <Heading>
-            <a href={`${basePath}${post.id}/`}>{post.data.title}</a>
-          </Heading>
-          <p class="summary">{post.data.description}</p>
-          {post.data.tags.length > 0 && <Tags tags={post.data.tags} plain={basePath !== '/writing/'} />}
-        </div>
-      </li>
-    ))
-  }
-</ol>
+{
+  variant === 'entry' ? (
+    <div data-pagefind-ignore>
+      {posts.map((post) => <Entry post={post as Post} level={level} />)}
+    </div>
+  ) : variant === 'row' ? (
+    <ul class="issue-rows" data-pagefind-ignore>
+      {posts.map((post) => (
+        <li>
+          <a class="issue-row" href={`${basePath}${post.id}/`}>
+            <span class="issue-row-date meta">
+              <time datetime={date(post)}>{formatDate(post.data.date)}</time>
+            </span>
+            <span class="issue-row-title">{post.data.title}</span>
+            <span class="meta">{post.data.tags.join(' · ')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div data-pagefind-ignore>
+      {posts.map((post) => (
+        <article class="issue-entry">
+          <p class="meta">
+            <time datetime={date(post)}>{formatDate(post.data.date)}</time><br />
+            {readingMinutes(post.body)} min read<br />
+            {post.data.tags.join(' · ')}
+          </p>
+          <div class="issue-entry-main">
+            <Heading>
+              <a href={`${basePath}${post.id}/`}>{post.data.title}</a>
+            </Heading>
+            <p class="summary">{post.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}

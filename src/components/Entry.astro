@@ -1,0 +1,35 @@
+---
+import { formatDate, readingMinutes, type Post } from '../lib/posts';
+
+/**
+ * A piece of writing as a row: the venue line, the title, the description and (when the article has one) its note at the
+ * left, and the date, the reading time and the topics at the right. "home" is the larger version used on the Home page,
+ * and "more" adds the "Read the piece" link.
+ */
+interface Props {
+  post: Post;
+  /** Heading level for the title: 2 on pages whose main title is an h1 with no section heading above, 3 under a section heading. */
+  level?: 2 | 3;
+  home?: boolean;
+  more?: boolean;
+}
+const { post, level = 3, home = false, more = false } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const minutes = readingMinutes(post.body);
+const href = `/writing/${post.id}/`;
+---
+
+<article class:list={['entry', { 'entry-home': home }]} data-pagefind-ignore>
+  <div class="entry-main">
+    {post.data.kicker && <p class="entry-kicker">{post.data.kicker}</p>}
+    <Heading class="entry-title"><a href={href}>{post.data.title}</a></Heading>
+    <p class="entry-summary">{post.data.description}</p>
+    {post.data.note && <p class="entry-note">{post.data.note}</p>}
+    {more && <p class="entry-more"><a href={href}>Read the piece <span aria-hidden="true">&rarr;</span></a></p>}
+  </div>
+  <p class="entry-meta meta">
+    <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time><br />
+    {minutes} min read<br />
+    {post.data.tags.join(' · ')}
+  </p>
+</article>
