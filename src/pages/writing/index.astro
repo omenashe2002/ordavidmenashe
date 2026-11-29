@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Entry from '../../components/Entry.astro';
 import PostList from '../../components/PostList.astro';
-import FeaturedPiece from '../../components/FeaturedPiece.astro';
 import TagFilter from '../../components/TagFilter.astro';
-import NewsletterSection from '../../components/NewsletterSection.astro';
 import { getPosts, MIN_POSTS_FOR_FILTER, tagsInUse } from '../../lib/posts';
 import { getIssues } from '../../lib/issues';
 import { SITE } from '../../site';
@@ -11,37 +10,27 @@ import { SITE } from '../../site';
 const posts = await getPosts();
 const issues = await getIssues();
 const tags = tagsInUse(posts);
-const featured = posts.filter((post) => post.data.featured).slice(0, 2);
-// The "Selected writing" panels are shown whenever there are at least two articles; with a single article they would only repeat the list below.
-const showFeatured = featured.length > 0 && posts.length > 1;
 ---
 
-<BaseLayout title="Writing" description={`Articles, and the weekly newsletter ${SITE.newsletterName}, on digital assets, DeFi, AI, and law by Or Menashe.`} wide inlineSignup>
+<BaseLayout title="Writing" description={`Articles, and the weekly newsletter ${SITE.newsletterName}, on digital assets, DeFi, AI, and law by Or Menashe.`} wide>
   <div class="writing-page">
     <h1>Writing</h1>
+    <p class="page-subtitle">Papers and notes, and the weekly newsletter.</p>
+    {tags.length > 0 && posts.length >= MIN_POSTS_FOR_FILTER && <TagFilter tags={tags} />}
+    <section class="papers" aria-labelledby="papers-title">
+      <h2 class="section-head section-rule" id="papers-title">Papers</h2>
+      {posts.length > 0 ? posts.map((post) => <Entry post={post} />) : <p class="placeholder">Articles will appear here.</p>}
+    </section>
     {
-      showFeatured && (
-        <section class="selected" aria-labelledby="selected-writing">
-          <h2 class="section-head" id="selected-writing">Selected writing</h2>
-          <div class="featured-grid" data-count={featured.length}>
-            {featured.map((post) => <FeaturedPiece post={post} />)}
+      issues.length > 0 && (
+        <section class="newsletter-section" aria-labelledby="newsletter-section">
+          <div class="section-bar">
+            <h2 class="section-head" id="newsletter-section">{SITE.newsletterName}</h2>
+            <a class="more-italic" href="/writing/newsletter/">All issues <span aria-hidden="true">&rarr;</span></a>
           </div>
+          <PostList posts={issues.slice(0, 6)} basePath="/writing/newsletter/" variant="row" />
         </section>
       )
     }
-    {/* Once there are issues, the newsletter comes first; until then the articles do. */}
-    {issues.length > 0 && <NewsletterSection issues={issues} />}
-    <section aria-labelledby="all-writing">
-      <h2 class="section-head" id="all-writing">All writing</h2>
-      {tags.length > 0 && posts.length >= MIN_POSTS_FOR_FILTER && <TagFilter tags={tags} />}
-      {
-        posts.length > 0 ? (
-          <PostList posts={posts} level={3} />
-        ) : (
-          <p class="placeholder">Articles will appear here.</p>
-        )
-      }
-    </section>
-    {issues.length === 0 && <NewsletterSection issues={issues} />}
   </div>
 </BaseLayout>

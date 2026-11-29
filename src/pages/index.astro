@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Entry from '../components/Entry.astro';
 import PostList from '../components/PostList.astro';
-import FeaturedPiece from '../components/FeaturedPiece.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import Portrait from '../components/Portrait.astro';
 import { getEntry, render } from 'astro:content';
 import { SITE } from '../site';
-import { getPosts } from '../lib/posts';
+import { formatDate, getPosts, readingMinutes } from '../lib/posts';
 import { getIssues } from '../lib/issues';
 import { personSchema, websiteSchema } from '../lib/seo';
 
@@ -14,79 +15,99 @@ const featured = posts.filter((post) => post.data.featured).slice(0, 2);
 const shown = new Set(featured.map((post) => post.id));
 const latest = posts.filter((post) => !shown.has(post.id)).slice(0, 3);
 // The newest issue of the weekly newsletter.
-const issues = (await getIssues()).filter((issue) => issue.data.issue !== 0).slice(0, 1);
+const issue = (await getIssues()).filter((entry) => entry.data.issue !== 0)[0];
 
 // The words at the top of the page come from src/content/pages/home.md.
 const home = await getEntry('pages', 'home');
 if (!home) throw new Error('Missing file: src/content/pages/home.md');
 const Intro = (await render(home)).Content;
 const top = home.data;
+// The quotation band: shown while home.md has a quote (and the piece it comes from).
+const quote = top.quote && top.quoteTitle && top.quoteLink ? top : undefined;
+const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
 ---
 
 <BaseLayout wide structuredData={[websiteSchema(Astro.site!), personSchema(Astro.site!)]}>
-  <section class="hero" aria-labelledby="headline">
-    <div class="hero-text">
-      {top?.eyebrow && <p class="eyebrow">{top.eyebrow}</p>}
-      <h1 id="headline">{top?.headline ?? SITE.tagline}</h1>
-      {Intro && <div class="hero-intro"><Intro /></div>}
+  <section class="home-intro" aria-labelledby="headline">
+    <div class="home-intro-text">
+      {top.eyebrow && <p class="home-eyebrow">{top.eyebrow}</p>}
+      <h1 id="headline">{top.headline ?? SITE.tagline}</h1>
+      {Intro && <div class="home-lead"><Intro /></div>}
       {
-        top?.buttonText && top.buttonLink && (
-          <p class="hero-cta">
-            <a class="button" href={top.buttonLink}>{top.buttonText}</a>
+        top.buttonText && top.buttonLink && (
+          <p class="home-links">
+            <a href={top.buttonLink}>{top.buttonText}</a>
             {top.linkText && top.linkLink && <a href={top.linkLink}>{top.linkText} <span aria-hidden="true">&rarr;</span></a>}
           </p>
         )
       }
     </div>
-    <figure class="portrait">
-      <Portrait sizes="(max-width: 36rem) 20rem, (max-width: 54rem) 17rem, 27rem" priority />
+    <figure class="home-portrait">
+      <Portrait sizes="(max-width: 36rem) 20rem, 24rem" priority />
     </figure>
   </section>
 
   {
-    top?.credentials && top.credentials.length > 0 && (
-      <ul class="proof" aria-label="Background">
-        {top.credentials.map((item) => (
-          <li>
-            <span class="proof-label">{item.label}</span>{' '}
-            <span class="proof-text">{item.text}</span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  {
-    top?.credentials && top.credentials.length > 0 && (
-      <p class="more-link proof-more">
-        <a href="/experience/">Experience and education &rarr;</a>
-      </p>
+    top.credentials && top.credentials.length > 0 && (
+      <section class="credentials" aria-label="Background">
+        <ol>
+          {top.credentials.map((item, index) => (
+            <li>
+              <sup>{index + 1}</sup>
+              <span>
+                <span class="credential-label">{item.label}</span>, {sentence(item.text)}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="credentials-more">
+          <a href="/experience/">Experience and education &rarr;</a>
+        </p>
+      </section>
     )
   }
 
   {
     featured.length > 0 && (
       <section class="selected" aria-labelledby="selected-writing">
-        <h2 class="section-head" id="selected-writing">Selected writing</h2>
-        <div class="featured-grid" data-count={featured.length}>
-          {featured.map((post) => <FeaturedPiece post={post} />)}
+        <div class="section-bar">
+          <h2 class="section-head" id="selected-writing">Selected writing</h2>
+          <a class="more-italic" href="/writing/">All writing <span aria-hidden="true">&rarr;</span></a>
         </div>
-        {latest.length === 0 && (
-          <p class="more-link">
-            <a href="/writing/">All writing &rarr;</a>
-          </p>
-        )}
+        {featured.map((post) => <Entry post={post} home more />)}
       </section>
     )
   }
 
   {
-    issues.length > 0 && (
-      <section class="latest" aria-labelledby="latest-issue">
-        <h2 class="section-head" id="latest-issue">{SITE.newsletterName}, the newsletter</h2>
-        <PostList posts={issues} level={3} basePath="/writing/newsletter/" />
-        <p class="more-link">
-          <a href="/writing/newsletter/">All issues &rarr;</a>
+    quote && (
+      <section class="pullquote" aria-label="From the newsletter">
+        <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
+        <p class="pullquote-source">
+          From <a href={quote.quoteLink}><em>{quote.quoteTitle}</em></a>
+          {quote.quoteLink!.startsWith('/writing/newsletter/') && `, ${SITE.newsletterName}`}
+          {quote.quoteDate && `, ${quote.quoteDate}`}
         </p>
+      </section>
+    )
+  }
+
+  {
+    issue && (
+      <section class="home-newsletter" aria-labelledby="latest-issue">
+        <div class="home-newsletter-main">
+          <div class="section-bar">
+            <h2 class="section-head" id="latest-issue">{SITE.newsletterName}, the newsletter</h2>
+            <a class="more-italic" href="/writing/newsletter/">All issues <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="meta">
+            <time datetime={issue.data.date.toISOString().slice(0, 10)}>{formatDate(issue.data.date)}</time> &middot; {readingMinutes(issue.body)} min read
+            {issue.data.tags.length > 0 && ` · ${issue.data.tags.join(' · ')}`}
+          </p>
+          <h3><a href={`/writing/newsletter/${issue.id}/`}>{issue.data.title}</a></h3>
+          <p class="summary">{issue.data.description}</p>
+        </div>
+        <NewsletterSignup id="home-signup" />
       </section>
     )
   }
@@ -94,11 +115,11 @@ const top = home.data;
   {
     latest.length > 0 && (
       <section class="latest" aria-labelledby="latest-writing">
-        <h2 class="section-head" id="latest-writing">Latest writing</h2>
+        <div class="section-bar">
+          <h2 class="section-head" id="latest-writing">Latest writing</h2>
+          <a class="more-italic" href="/writing/">All writing <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <PostList posts={latest} level={3} />
-        <p class="more-link">
-          <a href="/writing/">All writing &rarr;</a>
-        </p>
       </section>
     )
   }

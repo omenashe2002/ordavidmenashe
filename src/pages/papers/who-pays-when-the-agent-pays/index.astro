@@ -14,7 +14,6 @@ import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import { getPosts, readingMinutes, relatedPosts, shortTabTitle, type TocItem } from '../../../lib/posts';
 import { articleSchema, personSchema } from '../../../lib/seo';
 import { citationPieces } from '../../../lib/cite';
-import { SITE } from '../../../site';
 import body from '../../../papers/who-pays-when-the-agent-pays/body.html?raw';
 import simulator from '../../../papers/who-pays-when-the-agent-pays/simulator.js?raw';
 import '../../../styles/paper.css';
@@ -63,7 +62,6 @@ const cite = { pieces: citationPieces(post.data, new URL(path, Astro.site!).href
   structuredData={[articleSchema(post, Astro.site!, path, ogImage), personSchema(Astro.site!)]}
   menuPath="/writing/"
   wide
-  inlineSignup
 >
   <ArticleBody
     title={post.data.title}
@@ -76,6 +74,7 @@ const cite = { pieces: citationPieces(post.data, new URL(path, Astro.site!).href
     minutes={minutes}
     cite={cite}
     kicker={post.data.kicker}
+    note={post.data.note}
     toc={toc}
     showToc={showToc}
     related={related}
@@ -85,6 +84,6 @@ const cite = { pieces: citationPieces(post.data, new URL(path, Astro.site!).href
     <Fragment set:html={body} />
     {/* The simulator runs after the figures it controls, exactly as written, so it behaves as it did when designed. */}
     <script is:inline set:html={simulator} />
-    <NewsletterSignup slot="after" id="article-signup" heading={SITE.newsletterName} blurb="The weekly newsletter, by email. It is free, and you can unsubscribe at any time." />
+    <NewsletterSignup slot="after" id="article-signup" />
   </ArticleBody>
 </BaseLayout>

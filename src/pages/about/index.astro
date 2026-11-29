@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Portrait from '../../components/Portrait.astro';
-import { SITE } from '../../site';
 import { personSchema } from '../../lib/seo';
 
 const page = await getEntry('pages', 'about');
@@ -12,24 +11,17 @@ const { Content } = await render(page);
 // "What I'm working on now" is its own small file, so it is easy to refresh: src/content/pages/now.md
 const now = await getEntry('pages', 'now');
 const Now = now?.body?.trim() ? (await render(now)).Content : undefined;
-const linkedinLabel = SITE.linkedin.replace(/^https?:\/\/(www\.)?/, '');
-// The short bio is the first paragraph; the rest opens with a button. Add "startShort: false" to about.md to show it all at once.
-const startShort = page.data.startShort !== false;
+// The whole bio is shown. Add "startShort: true" to about.md to show only the first paragraph, with a button for the rest.
+const startShort = page.data.startShort === true;
+// "Interests" comes from the details at the end of src/content/pages/experience.md.
+const experience = await getEntry('pages', 'experience');
+const interests = experience?.data.details?.find((item) => item.label.toLowerCase() === 'interests');
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} wide structuredData={[personSchema(Astro.site!)]}>
   <div class="about">
     <h1>{page.data.title}</h1>
-    <div class="about-grid">
-      <aside class="about-side">
-        <figure class="portrait">
-          <Portrait sizes="(max-width: 54rem) 15rem, 17rem" />
-        </figure>
-        <ul class="about-links" aria-label="Get in touch">
-          <li><a href={`mailto:${SITE.email}`}>Email</a></li>
-          <li><a href={SITE.linkedin} rel="noopener" aria-label={`LinkedIn, ${linkedinLabel}`}>LinkedIn</a></li>
-        </ul>
-      </aside>
+    <div class="about-layout">
       <div class="about-main" data-bio={startShort ? 'short' : 'full'}>
         <div class="prose" id="bio-text">
           <Content />
@@ -41,26 +33,31 @@ const startShort = page.data.startShort !== false;
             </button>
           )
         }
-        <ul class="about-next" aria-label="More about me">
-          <li><a href="/experience/">Experience &rarr;</a></li>
-          <li><a href="/writing/">Writing &rarr;</a></li>
-          <li><a href="/writing/newsletter/">Newsletter &rarr;</a></li>
-        </ul>
       </div>
-      {
-        Now && (
-          <section class="now" aria-labelledby="now-title">
-            <h2 id="now-title">{now!.data.title}</h2>
-            <div class="now-list now-preview">
-              <Now />
-            </div>
-            <p class="now-more">
-              <a href="/now/">See the whole list &rarr;</a>
-            </p>
-            {now!.data.updated && <p class="now-updated">Updated {now!.data.updated}</p>}
-          </section>
-        )
-      }
+      <aside class="about-aside" aria-label="Portrait and what I am working on">
+        <figure class="portrait">
+          <Portrait sizes="(max-width: 54rem) 20rem, 19rem" />
+        </figure>
+        {
+          Now && (
+            <section class="now" aria-labelledby="now-title">
+              <h2 class="section-head" id="now-title">{now!.data.title}</h2>
+              {now!.data.updated && <p class="meta">{now!.data.updated}</p>}
+              <div class="now-list">
+                <Now />
+              </div>
+            </section>
+          )
+        }
+        {
+          interests && (
+            <section class="about-interests" aria-labelledby="interests-title">
+              <h2 class="section-head" id="interests-title">Interests</h2>
+              <p class="interests">{interests.text}</p>
+            </section>
+          )
+        }
+      </aside>
     </div>
   </div>
 </BaseLayout>

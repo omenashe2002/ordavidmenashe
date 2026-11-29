@@ -74,7 +74,9 @@ const writing = defineCollection({
       draft: z.boolean({ error: 'draft must be true or false, with no quotation marks' }).default(false), // true = keep it unpublished while you write
       featured: z.boolean({ error: 'featured must be true or false, with no quotation marks' }).default(false), // true = shown as a large panel on the Home page and the Writing page
       kicker: z.string().optional(), // a short line above the title (article page and featured panels), for example: Forthcoming in the Fordham Journal
-      note: z.string().trim().min(1, { error: 'The note line is empty. Write the note between quotation marks, or delete the whole note line.' }).optional(), // a short note shown on the article's large panels (Home and Writing pages), for example an award
+      note: z.string().trim().min(1, { error: 'The note line is empty. Write the note between quotation marks, or delete the whole note line.' }).optional(), // a short note shown in orange italics on the article's panels (Home and Writing pages) and under its title, for example an award
+      subtitle: z.string().trim().min(1, { error: 'The subtitle line is empty. Write the subtitle between quotation marks, or delete the whole subtitle line.' }).optional(), // an italic line under the title, instead of the description
+      byline: z.string().trim().min(1, { error: 'The byline line is empty. Write the authors between quotation marks, or delete the whole byline line.' }).optional(), // the authors, in small capitals under the title
       status: z
         .preprocess((value) => (typeof value === 'string' ? value.trim().toLowerCase() : value), z.enum(STATUSES, { error: `status must be one of: ${STATUSES.join(', ')}` }))
         .optional(), // shows a small label (Draft, Forthcoming, Published) beside the dates
@@ -186,6 +188,15 @@ const pages = defineCollection({
       .optional(),
     // experience.md only: short lines at the end, such as Certifications, Skills and Interests.
     details: z.array(z.strictObject({ label: z.string(), text: z.string() })).optional(),
+    // home.md only: the quotation in the full-width color band. Delete the quote line (or leave it empty) to hide the band.
+    quote: z.string().trim().optional(),
+    quoteTitle: z.string().trim().optional(), // the piece it comes from, shown in italics and linked
+    quoteLink: z.string().trim().optional(), // where that piece is on this site, for example /writing/newsletter/2026-11-23/
+    quoteDate: z.string().trim().optional(), // shown after the title, for example November 23, 2026
+  }).superRefine((data, context) => {
+    if (data.quote && !(data.quoteTitle && data.quoteLink)) {
+      context.addIssue({ code: 'custom', message: 'A quote needs the piece it comes from. Add a quoteTitle line (its title) and a quoteLink line (its address on this site, such as /writing/newsletter/2026-11-23/), or delete the quote line.' });
+    }
   }),
 });
 

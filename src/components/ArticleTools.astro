@@ -2,8 +2,8 @@
 import type { CitePiece } from '../lib/cite';
 
 /**
- * "Cite this" and the download links. At the top of an article it is a collapsed line; at the end it is a
- * section of its own. The copy and print buttons are hidden until scripts run, because they cannot work without them.
+ * "Cite this" and the download links. At the top of an article it is a short line of links under the title; at the end it is the
+ * "Cite as" block with the citation. The copy and print buttons are hidden until scripts run, because they cannot work without them.
  */
 interface Props {
   variant: 'top' | 'end';
@@ -18,27 +18,15 @@ const external = (href: string) => (href.startsWith('http') ? { rel: 'noopener' 
 
 {
   variant === 'top' ? (
-    <div class="article-tools" data-pagefind-ignore>
-      <details class="cite">
-        <summary>Cite this</summary>
-        <div class="cite-body">
-          <p class="cite-text" id={textId}>
-            {pieces.map((piece) => (piece.italic ? <i>{piece.text}</i> : piece.text))}
-          </p>
-          <p class="cite-actions">
-            <button class="text-button" type="button" data-copy-cite={textId} data-needs-js hidden>Copy citation</button>
-          </p>
-        </div>
-      </details>
-      <p class="article-actions">
-        <button class="text-button" type="button" data-print data-needs-js hidden>Print or save as PDF</button>
-        {pdf && <a href={pdf} {...external(pdf)}>Download PDF</a>}
-        {ssrn && <a href={ssrn} {...external(ssrn)}>SSRN</a>}
-      </p>
-    </div>
+    <p class="masthead-actions" data-pagefind-ignore>
+      <a href="#cite-end">Cite this</a>
+      <button class="text-button" type="button" data-print data-needs-js hidden>Print or save as PDF</button>
+      {pdf && <a href={pdf} {...external(pdf)}>Download PDF</a>}
+      {ssrn && <a href={ssrn} {...external(ssrn)}>SSRN</a>}
+    </p>
   ) : (
-    <section class="cite-end" aria-labelledby="cite-end-title" data-pagefind-ignore>
-      <h2 class="section-head" id="cite-end-title">Cite this article</h2>
+    <section class="cite-end" id="cite-end" aria-labelledby="cite-end-title" data-pagefind-ignore>
+      <h2 class="section-head" id="cite-end-title">Cite as</h2>
       <p class="cite-text" id={textId}>
         {pieces.map((piece) => (piece.italic ? <i>{piece.text}</i> : piece.text))}
       </p>

@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { getVideos, type Video } from '../../lib/videos';
 import { formatDate } from '../../lib/posts';
-import { parseYouTube } from '../../lib/youtube';
+import { parseYouTube, watchUrl } from '../../lib/youtube';
 
 const videos = await getVideos();
 
@@ -28,7 +28,7 @@ const Heading = grouped ? 'h3' : 'h2';
 <BaseLayout title="Videos" description="Videos on digital assets, AI, and law, picked by Or Menashe." wide searchKind="Videos">
   <div class="videos-page">
     <h1>Videos</h1>
-    {Intro && <div class="videos-intro"><Intro /></div>}
+    {Intro && <div class="lead videos-lead"><Intro /></div>}
     {
       groups.length === 0 && <p class="placeholder">Videos will appear here.</p>
     }
@@ -45,15 +45,17 @@ const Heading = grouped ? 'h3' : 'h2';
               const { id, start } = parseYouTube(video.data.url)!;
               return (
                 <li class="video-card">
-                  <VideoPlayer id={id} start={start} title={video.data.title} />
-                  <Heading>{video.data.title}</Heading>
-                  <p class="video-date">
+                  <VideoPlayer id={id} start={start} title={video.data.title} thumb={`/videos/thumbs/${id}.jpg`} />
+                  <p class="video-credit meta">
                     {video.data.credit ? (
                       video.data.credit
                     ) : (
                       <time datetime={video.data.date.toISOString().slice(0, 10)}>{formatDate(video.data.date)}</time>
                     )}
                   </p>
+                  <Heading>
+                    <a href={watchUrl(id, start)} target="_blank" rel="noopener">{video.data.title}</a>
+                  </Heading>
                   {video.data.description && <p class="summary">{video.data.description}</p>}
                 </li>
               );

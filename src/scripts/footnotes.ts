@@ -7,7 +7,7 @@
  * Without JavaScript nothing changes: the numbers link to the list of notes at the end, which links back.
  */
 
-const SIDENOTE_QUERY = '(min-width: 75rem)';
+const SIDENOTE_QUERY = '(min-width: 84rem)'; // the margin must be wide enough for the notes (see --side-width in global.css)
 const NOTE_GAP = 10; // pixels kept between two notes in the margin
 const LONG_NOTE = 340; // a note longer than this many characters is shortened in the margin until the reader asks for the rest
 const SHORT_NOTE = 260; // how many characters of a long note are shown at first

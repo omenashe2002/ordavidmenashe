@@ -2,60 +2,48 @@
 import { getEntry } from 'astro:content';
 import { SITE, NAV } from '../site';
 import ThemeToggle from './ThemeToggle.astro';
-import NewsletterSignup from './NewsletterSignup.astro';
 
-interface Props {
-  /** Show the newsletter signup (when a newsletter is set up in src/site.ts). */
-  showSignup?: boolean;
-}
-const { showSignup = true } = Astro.props;
 const year = new Date().getFullYear();
 // The Now link is shown only while there is a Now page (src/content/pages/now.md with items in it).
 const now = await getEntry('pages', 'now');
 const hasNow = Boolean(now?.body?.trim());
+// The menu items split over two columns, as in the design: the first four, then Contact with the other pages.
+const mainPages = NAV.filter((item) => item.href !== '/contact/');
+const morePages = [
+  ...NAV.filter((item) => item.href === '/contact/'),
+  { label: 'Experience', href: '/experience/' },
+  ...(hasNow ? [{ label: 'Now', href: '/now/' }] : []),
+  { label: 'Colophon', href: '/colophon/' },
+];
 ---
 
 <footer class="site-footer wrap">
-  {
-    showSignup && SITE.newsletter.trim() !== '' && (
-      <div class="footer-signup">
-        <NewsletterSignup id="footer-signup" compact blurb={`${SITE.newsletterName}, the weekly newsletter, by email. Free, and you can unsubscribe at any time.`} />
-      </div>
-    )
-  }
   <div class="footer-top">
     <div class="footer-brand">
       <a class="site-name" href="/">{SITE.name}</a>
       <p class="footer-tagline">{SITE.tagline}</p>
     </div>
-    <div class="footer-columns">
-      <nav aria-labelledby="footer-pages">
-        <h2 class="footer-heading" id="footer-pages">Pages</h2>
-        <ul>
-          {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a href="/experience/">Experience</a></li>
-          {hasNow && <li><a href="/now/">Now</a></li>}
-        </ul>
-      </nav>
-      <section aria-labelledby="footer-elsewhere">
-        <h2 class="footer-heading" id="footer-elsewhere">Elsewhere</h2>
-        <ul>
-          <li><a href={`mailto:${SITE.email}`}>Email</a></li>
-          <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
-          <li><a href="/rss.xml">RSS</a></li>
-        </ul>
-      </section>
-      <section aria-labelledby="footer-site">
-        <h2 class="footer-heading" id="footer-site">Site</h2>
-        <ul>
-          <li><a href="/colophon/">Colophon</a></li>
-        </ul>
-        <ThemeToggle />
-      </section>
-    </div>
+    <nav aria-label="Pages">
+      <ul class="footer-links">
+        {mainPages.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="More pages">
+      <ul class="footer-links">
+        {morePages.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <ul class="footer-links">
+        <li><a href={`mailto:${SITE.email}`}>Email</a></li>
+        <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </nav>
   </div>
-  <div class="footer-legal">
-    <p class="disclaimer">{SITE.disclaimer}</p>
+  <p class="footer-legal">{SITE.disclaimer}</p>
+  <div class="footer-base">
     <p class="copyright">&copy; {year} {SITE.name}</p>
+    <ThemeToggle />
   </div>
 </footer>

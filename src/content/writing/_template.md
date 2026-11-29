@@ -16,7 +16,10 @@ draft: false   # true keeps the article off the website while you write it (the 
 # featured: true
 # Optional: a short line above the title, for example: Forthcoming in the Fordham Journal. Delete the # and the space after it to use it.
 # kicker: "A short line above the title"
-# Optional: a short note shown on the large panel of a featured article, for example an award. Delete the # and the space after it to use it.
+# Optional: an italic line under the title, instead of the description, and the authors in small capitals under it. Delete the # and the space after it to use them.
+# subtitle: "A line under the title"
+# byline: "Or Menashe and a co-author"
+# Optional: a short note shown under the title and on the large panel of a featured article, for example an award. Delete the # and the space after it to use it.
 # note: "This submission won first place in a competition."
 # Optional: to show a small label and the stages of a piece, delete the # and the space after it on the lines you want,
 # so each line starts with a word. status is one of: draft, forthcoming, published.
