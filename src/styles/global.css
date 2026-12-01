@@ -814,6 +814,15 @@ h1 {
   height: auto;
   border: 1px solid var(--rule);
 }
+/* A video of my own: the picture shows until play is pressed, and nothing is downloaded before that. */
+.prose figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
 .prose figcaption {
   margin-top: var(--space-2);
   color: var(--muted);
@@ -2639,6 +2648,7 @@ h1 {
   .heading-link,
   .note-box,
   .sidenotes,
+  .video-figure,
   .masthead-actions,
   .cite-actions,
   .xp-actions,

@@ -15,6 +15,14 @@ Written by Or David Menashe (Fordham Law), Zach Zager (Brooklyn Law), and Jake W
 
 **[Read the full paper, with its figures and an interactive simulator →](/papers/who-pays-when-the-agent-pays/)**
 
+<figure class="video-figure">
+<video controls preload="none" width="1280" height="720" poster="/video/who-pays-when-the-agent-pays-overview.jpg" aria-label="Video overview of the paper, Who Pays When AI Pays? (about ten minutes)">
+<source src="/video/who-pays-when-the-agent-pays-overview.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="/video/who-pays-when-the-agent-pays-overview.mp4">Download it as an MP4 file</a>.
+</video>
+<figcaption>A ten-minute video overview of the paper, made with Gemini Notebook. The written summary follows, and the full paper is linked above.</figcaption>
+</figure>
+
 ## Executive Summary
 
 Commercial law assumes a human at the end of the liability chain. Payments law presumes a human behind every transfer and sorts each transaction as either authorized or unauthorized. In 2026, that assumption is degrading. In our hypothetical example below, Meridian Capital’s AI agent was told to pay $5 million on a confirmed trade. It read a forged confirmation and sent $40 million to an attacker. The transfer was authorized in form but unauthorized in substance, and no existing regime, whether Regulation E, UCC Article 4A, agency law, Uniform Electronic Transactions Act (UETA), or the GENIUS Act, addresses who bears that loss.
