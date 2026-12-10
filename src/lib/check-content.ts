@@ -252,7 +252,7 @@ export function checkContentFolder(folder: string) {
 }
 
 const CONTENT_FOLDERS = new Set(['writing', 'newsletter', 'videos', 'pages']);
-const ALLOWED_TOP_LEVEL_MARKDOWN = new Set(['readme.md', 'how-to-update.md']);
+const ALLOWED_TOP_LEVEL_MARKDOWN = new Set(['readme.md', 'how-to-update.md', 'draft-copy.md']);
 
 /** Stops the build when an article or video was saved somewhere the site never looks. */
 export function checkContentPlaces() {
