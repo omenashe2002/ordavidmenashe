@@ -47,7 +47,7 @@ const KNOWN_SETTINGS: Record<string, string[]> = {
   writing: ['title', 'date', 'description', 'tags', 'draft', 'featured', 'kicker', 'note', 'subtitle', 'byline', 'format', 'status', 'draftDate', 'updatedDate', 'citation', 'pdf', 'ssrn'],
   newsletter: ['title', 'date', 'description', 'issue', 'tags', 'draft'],
   videos: ['title', 'date', 'url', 'description', 'credit', 'group', 'draft'],
-  pages: ['title', 'description', 'startShort', 'updated', 'eyebrow', 'headline', 'buttonText', 'buttonLink', 'linkText', 'linkLink', 'credentials', 'groups', 'details', 'quote', 'quoteTitle', 'quoteLink', 'quoteDate'],
+  pages: ['title', 'description', 'startShort', 'updated', 'eyebrow', 'headline', 'buttonText', 'buttonLink', 'linkText', 'linkLink', 'thirdText', 'thirdLink', 'recognition', 'credentials', 'groups', 'details', 'quote', 'quoteTitle', 'quoteLink', 'quoteDate'],
 };
 
 /** How many single-letter changes turn one word into another (for "Did you mean ...?"). */

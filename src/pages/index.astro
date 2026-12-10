@@ -15,7 +15,10 @@ const featured = posts.filter((post) => post.data.featured).slice(0, 2);
 const shown = new Set(featured.map((post) => post.id));
 const latest = posts.filter((post) => !shown.has(post.id)).slice(0, 3);
 // The newest issue of the weekly newsletter.
-const issue = (await getIssues()).filter((entry) => entry.data.issue !== 0)[0];
+const numbered = (await getIssues()).filter((entry) => entry.data.issue !== 0);
+const issue = numbered[0];
+// The three issues before it, as a short list of dates and titles.
+const earlier = numbered.slice(1, 4);
 
 // The words at the top of the page come from src/content/pages/home.md.
 const home = await getEntry('pages', 'home');
@@ -39,8 +42,9 @@ const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `
       {
         top.buttonText && top.buttonLink && (
           <p class="home-links">
-            <a href={top.buttonLink}>{top.buttonText}</a>
+            <a class="home-button" href={top.buttonLink}>{top.buttonText}</a>
             {top.linkText && top.linkLink && <a href={top.linkLink}>{top.linkText} <span aria-hidden="true">&rarr;</span></a>}
+            {top.thirdText && top.thirdLink && <a href={top.thirdLink}>{top.thirdText} <span aria-hidden="true">&rarr;</span></a>}
           </p>
         )
       }
@@ -66,6 +70,16 @@ const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `
         <p class="credentials-more">
           <a href="/experience/">Experience and education &rarr;</a>
         </p>
+      </section>
+    )
+  }
+
+  {
+    top.recognition && top.recognition.length > 0 && (
+      <section class="recognition" aria-label="Recognition">
+        <ul>
+          {top.recognition.map((item) => <li>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</li>)}
+        </ul>
       </section>
     )
   }
@@ -109,6 +123,21 @@ const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `
           </p>
           <h3><a href={`/writing/newsletter/${issue.id}/`}>{issue.data.title}</a></h3>
           <p class="summary">{issue.data.description}</p>
+          {
+            earlier.length > 0 && (
+              <div class="home-issues">
+                <p class="meta">Recent issues</p>
+                <ul>
+                  {earlier.map((entry) => (
+                    <li>
+                      <time class="meta" datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
+                      <a href={`/writing/newsletter/${entry.id}/`}>{entry.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
         </div>
         <NewsletterSignup id="home-signup" />
       </section>

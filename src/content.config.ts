@@ -167,6 +167,10 @@ const pages = defineCollection({
     buttonLink: z.string().optional(),
     linkText: z.string().optional(), // the quieter link beside the button
     linkLink: z.string().optional(),
+    thirdText: z.string().optional(), // a second quiet link, after the first (for example Resume)
+    thirdLink: z.string().optional(),
+    // home.md only: the small row of recognitions between the introduction and the selected writing. Each has text and, optionally, a link.
+    recognition: z.array(z.strictObject({ text: z.string(), href: z.string().optional() })).optional(),
     credentials: z.array(z.object({ label: z.string(), text: z.string() })).optional(), // the row under the headline
     // experience.md only: the lists on the Experience page. Each group (Education, Experience, ...) has entries.
     groups: z
