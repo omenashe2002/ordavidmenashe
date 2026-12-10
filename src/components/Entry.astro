@@ -29,7 +29,7 @@ const href = `/writing/${post.id}/`;
   </div>
   <p class="entry-meta meta">
     <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time><br />
-    {post.data.format ?? `${minutes} min read`}<br />
+    {post.data.cardLabel ?? post.data.format ?? `${minutes} min read`}<br />
     {post.data.tags.join(' · ')}
   </p>
 </article>

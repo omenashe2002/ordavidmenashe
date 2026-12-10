@@ -22,6 +22,14 @@ const rest = [
   <div class="writing-page">
     <h1>Writing</h1>
     <p class="page-subtitle">Papers and notes, and the {SITE.cadence} newsletter.</p>
+    {
+      SITE.startHere.length > 0 && (
+        <p class="start-here">
+          <span class="meta">Start here</span>
+          {SITE.startHere.map((link) => <a href={link.href}>{link.label}</a>)}
+        </p>
+      )
+    }
     <TypeFilter current="all" />
     {tags.length > 0 && posts.length >= MIN_POSTS_FOR_FILTER && <TagFilter tags={tags} />}
     {

@@ -26,6 +26,8 @@ export const SITE = {
   cadenceLine: 'Weekly, on Mondays',
   linkedin: 'https://www.linkedin.com/in/ordavidmenashe',
   // More places to find you. Each is shown in the footer only when it holds a full address (starting with https://).
+  // Up to three links shown as "Start here" at the top of the Writing page: { label: 'Title of the piece', href: '/writing/the-file-name/' }. Leave empty to hide the block.
+  startHere: [] as { label: string; href: string }[],
   x: '',
   ssrn: '',
   disclaimer:

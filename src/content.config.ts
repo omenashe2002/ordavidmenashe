@@ -78,6 +78,7 @@ const writing = defineCollection({
       subtitle: z.string().trim().min(1, { error: 'The subtitle line is empty. Write the subtitle between quotation marks, or delete the whole subtitle line.' }).optional(), // an italic line under the title, instead of the description
       byline: z.string().trim().min(1, { error: 'The byline line is empty. Write the authors between quotation marks, or delete the whole byline line.' }).optional(), // the authors, in small capitals under the title
       format: z.string().trim().min(1, { error: 'The format line is empty. Write the format between quotation marks, or delete the whole format line.' }).optional(), // replaces "N min read" in lists and under the title, for example: Paper, video, and interactive simulator
+      cardLabel: z.string().trim().min(1, { error: 'The cardLabel line is empty. Write the label between quotation marks, or delete the whole cardLabel line.' }).optional(), // replaces "N min read" on the article's card in lists only (the article page keeps its reading time), for example: Law review note
       status: z
         .preprocess((value) => (typeof value === 'string' ? value.trim().toLowerCase() : value), z.enum(STATUSES, { error: `status must be one of: ${STATUSES.join(', ')}` }))
         .optional(), // shows a small label (Draft, Forthcoming, Published) beside the dates

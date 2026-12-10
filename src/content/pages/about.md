@@ -3,7 +3,7 @@ title: "About"
 description: "About Or Menashe, a law student at Fordham Law focused on digital assets, DeFi, and AI."
 ---
 
-I am a third-year law student at Fordham Law. I focus on digital assets, DeFi, and AI, and my coursework covers blockchain, smart contracts, and DeFi alongside securities regulation, corporate finance, and securitization.
+I am a third-year law student at Fordham Law. I focus on digital assets, DeFi, and AI, and my coursework covers blockchain, smart contracts, and DeFi alongside securities regulation, corporate finance, and securitization. <!-- DRAFT (third sentence of the opening bio, for your approval; delete this sentence if you do not want it): -->My note on DAO liability is forthcoming in the Fordham Journal of Corporate and Financial Law, and my co-written paper on liability for AI agents won first place at the Paul Hastings Fintech Crypto Legal Hackathon.
 
 ## Writing
 
@@ -15,11 +15,23 @@ Each week I write a newsletter, [*If Only I Knew*](/writing/newsletter/), on wha
 
 ## Practice
 
-Since September 2026 I have been a law clerk at the Wyoming Stable Token Commission, supporting the legal and compliance frameworks for the Frontier (FRNT) Token, the first fiat-backed, fully reserved stable token issued by a U.S. public entity. In January 2027 I will join the DeFi Education Fund as its legal extern, supporting its DeFi policy research and regulatory advocacy before Congress and federal agencies, and I will advise early-stage entrepreneurs, nonprofits, and social ventures in Fordham’s Entrepreneurial Law Clinic.
+From September to December 2026 I was a law clerk at the Wyoming Stable Token Commission, supporting the legal and compliance frameworks for the Frontier (FRNT) Token, the first fiat-backed, fully reserved stable token issued by a U.S. public entity. In January 2027 I will join the DeFi Education Fund as its legal extern, supporting its DeFi policy research and regulatory advocacy before Congress and federal agencies, and I will advise early-stage entrepreneurs, nonprofits, and social ventures in Fordham’s Entrepreneurial Law Clinic.
 
 ## Legal AI
 
-I founded Legal IQ and prototyped an AI-powered legal compliance platform for early-stage startups. In summer 2026, as a law clerk at Fidelity National Financial, I drafted research memoranda for in-house counsel on title insurance claims. I am now Fordham’s student ambassador for Harvey, the legal AI platform, and I hold Harvey’s Legal Engineering Certificate. I have also been a product advisor and growth fellow at Cubby Law, an AI-powered study tool, and a research assistant to Professor Aniket Kesari, building datasets for a computational analysis of judicial speaking patterns in federal appellate oral arguments.
+<!-- DRAFT (for your approval): the paragraph that used to be here is now a short list of roles, built from the same facts and mostly the same words. The original paragraph is kept in DRAFT-COPY.md so you can put it back. -->
+
+- Founder, Legal IQ: I prototyped an AI-powered legal compliance platform for early-stage startups.
+- Summer law clerk, Fidelity National Financial (summer 2026): I drafted research memoranda for in-house counsel on title insurance claims.
+- Student ambassador for Harvey, the legal AI platform, at Fordham; I also hold Harvey’s Legal Engineering Certificate.
+- Product advisor and growth fellow, Cubby Law, an AI-powered study tool.
+- Research assistant to Professor Aniket Kesari: I built datasets for a computational analysis of judicial speaking patterns in federal appellate oral arguments.
+
+## What I am looking for
+
+<!-- DRAFT (for your approval; I wrote this because you asked me to decide, so please correct it): -->
+
+I am looking for a full-time position after I graduate in May 2027, in digital assets and financial regulation, fintech, or the law of AI. I am also glad to hear from people working on stablecoins, DeFi, and AI agents about research, writing, or speaking.
 
 ## Education
 
