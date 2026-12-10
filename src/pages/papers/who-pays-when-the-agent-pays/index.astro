@@ -50,8 +50,8 @@ const cite = { pieces: citationPieces(post.data, new URL(path, Astro.site!).href
 
 <BaseLayout
   title={post.data.title}
-  headTitle={shortTabTitle(post.data.title)}
-  description={post.data.description}
+  headTitle={`${shortTabTitle(post.data.title) ?? post.data.title} (full paper)`}
+  description="The full paper, with its figures and an interactive simulator: who bears the loss when an AI agent is tricked into paying the wrong party."
   type="article"
   publishedTime={post.data.date}
   modifiedTime={post.data.updatedDate}

@@ -1,14 +1,15 @@
 ---
 title: "Who Pays When the Agent Pays?"
-date: 2026-10-31
+date: 2026-11-01
 description: "The Agentic Liability Channeling Framework (ALCF) for hijacked AI agents: who bears the loss when an AI agent is tricked into paying the wrong party, and how a bond, an attestation and an insurance pool fix it."
 tags: [Law, Crypto, AI]
 featured: true
+format: "Paper, video, and interactive simulator"
 note: "This submission won first place in the 2nd Paul Hastings Fintech Crypto Legal Hackathon."
 subtitle: "The Agentic Liability Channeling Framework for Hijacked AI Agents"
 byline: "Or David Menashe, Zach Zager & Jake Weintraub"
 kicker: "Paul Hastings Fintech Crypto Legal Hackathon · Team Agent of Register · November 2026"
-citation: "Or David Menashe, Zach Zager & Jake Weintraub, *Who Pays When the Agent Pays? The Agentic Liability Channeling Framework for Hijacked AI Agents* (Nov. 2026) (unpublished manuscript), https://ordavidmenashe.com/papers/who-pays-when-the-agent-pays/."
+citation: "Or David Menashe, Zach Zager & Jake Weintraub, *Who Pays When the Agent Pays? The Agentic Liability Channeling Framework for Hijacked AI Agents* (Nov. 2026) (unpublished manuscript), https://www.ordavidmenashe.com/papers/who-pays-when-the-agent-pays/."
 ---
 
 Written by Or David Menashe (Fordham Law), Zach Zager (Brooklyn Law), and Jake Weintraub (Brooklyn Law).
@@ -16,7 +17,7 @@ Written by Or David Menashe (Fordham Law), Zach Zager (Brooklyn Law), and Jake W
 **[Read the full paper, with its figures and an interactive simulator →](/papers/who-pays-when-the-agent-pays/)**
 
 <figure class="video-figure">
-<video controls preload="none" width="1280" height="720" poster="/video/who-pays-when-the-agent-pays-overview.jpg" aria-label="Video overview of the paper, Who Pays When AI Pays? (about ten minutes)">
+<video controls preload="none" width="1280" height="720" poster="/video/who-pays-when-the-agent-pays-overview.jpg" aria-label="Video overview of the paper, Who Pays When the Agent Pays? (about ten minutes)">
 <source src="/video/who-pays-when-the-agent-pays-overview.mp4" type="video/mp4">
 Your browser cannot play this video. <a href="/video/who-pays-when-the-agent-pays-overview.mp4">Download it as an MP4 file</a>.
 </video>

@@ -1198,6 +1198,10 @@ h1 {
   color: var(--accent2);
   line-height: 1.9;
 }
+/* A credential the introduction does not point to keeps its place in the grid but shows no number. */
+.credentials sup.unmarked {
+  visibility: hidden;
+}
 .credential-label {
   font-variant-caps: small-caps;
   letter-spacing: 0.03em;
@@ -2399,9 +2403,24 @@ h1 {
   font-family: var(--font-ui);
   font-size: var(--step--2);
 }
+.search-icon {
+  display: none;
+}
 @media (max-width: 40rem) {
-  .search-key {
-    display: none; /* only the word Search on a phone */
+  .search-key,
+  .search-label {
+    display: none; /* a magnifying-glass button on a phone; its name for screen readers is Search */
+  }
+  .search-icon {
+    display: block;
+  }
+  .search-open {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-bottom: 0;
   }
 }
 /* ------------------------------------------------------------------

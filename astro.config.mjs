@@ -45,7 +45,7 @@ const searchIndex = {
 
 // "site" is the final web address. It is used for the sitemap, RSS feed and share previews.
 export default defineConfig({
-  site: 'https://ordavidmenashe.com',
+  site: 'https://www.ordavidmenashe.com',
   integrations: [sitemap({ filter: (page) => !page.includes('/404') && !(page.endsWith('/now/') && !hasNowPage()) }), searchIndex],
   markdown: {
     processor: satteri({ mdastPlugins: [keepSectionSignWithNumber] }),

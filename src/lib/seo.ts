@@ -31,6 +31,20 @@ export function websiteSchema(site: URL) {
   };
 }
 
+/**
+ * The authors of a piece. The site's owner is always the first (with the full details); when the article has a byline with
+ * more names ("A, B & C"), the others are listed too, so a co-written paper is credited to everyone.
+ */
+function authors(byline: string | undefined, site: URL) {
+  const owner = { '@id': new URL('/#person', site).href, '@type': 'Person', name: SITE.name, url: site.href };
+  const names = (byline ?? '')
+    .split(/,|&|\band\b/)
+    .map((name) => name.trim())
+    .filter(Boolean);
+  if (names.length < 2) return owner;
+  return [owner, ...names.slice(1).map((name) => ({ '@type': 'Person', name }))];
+}
+
 export function articleSchema(
   entry: {
     data: {
@@ -38,6 +52,7 @@ export function articleSchema(
       description: string;
       date: Date;
       tags: readonly string[];
+      byline?: string;
       status?: 'draft' | 'forthcoming' | 'published';
       draftDate?: Date;
       updatedDate?: Date;
@@ -63,6 +78,6 @@ export function articleSchema(
     url,
     inLanguage: 'en',
     ...(entry.data.tags.length > 0 ? { keywords: entry.data.tags.map(tagSlug).join(', ') } : {}),
-    author: { '@id': new URL('/#person', site).href, '@type': 'Person', name: SITE.name, url: site.href },
+    author: authors(entry.data.byline, site),
   };
 }

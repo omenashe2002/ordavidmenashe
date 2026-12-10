@@ -27,6 +27,8 @@ interface Props {
   updatedDate?: Date;
   tags: readonly string[];
   minutes: number;
+  /** Shown instead of the reading time, for a piece that is more than text (for example: Paper, video, and interactive simulator). */
+  format?: string;
   /** The citation and download links, for articles. Newsletter issues have none. */
   cite?: { pieces: CitePiece[]; pdf?: string; ssrn?: string };
   /** A short line above the title. */
@@ -39,7 +41,7 @@ interface Props {
   backHref: string;
   backLabel: string;
 }
-const { title, description, date, subtitle, byline, note, status, draftDate, updatedDate, tags, minutes, cite, kicker, toc, showToc, related, relatedHeading, relatedBasePath, backHref, backLabel } = Astro.props;
+const { title, description, date, subtitle, byline, note, status, draftDate, updatedDate, tags, minutes, format, cite, kicker, toc, showToc, related, relatedHeading, relatedBasePath, backHref, backLabel } = Astro.props;
 // With a status or extra dates, each date is labeled so the reader can tell the stages apart.
 // The progress bar and the buttons that follow the reader are for pieces long enough to need them.
 const READER_TOOLS_MIN_MINUTES = 4;
@@ -67,7 +69,7 @@ const iso = (value: Date) => value.toISOString().slice(0, 10);
           <time datetime={iso(date)}>{formatDate(date)}</time>
         )
       }
-      <span>{minutes} min read</span>
+      <span>{format ?? `${minutes} min read`}</span>
       {tags.length > 0 && <Tags tags={tags} plain={backHref !== '/writing/'} />}
     </div>
     {note && <p class="masthead-note">{note}</p>}

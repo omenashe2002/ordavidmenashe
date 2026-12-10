@@ -24,6 +24,9 @@ const Intro = (await render(home)).Content;
 const top = home.data;
 // The quotation band: shown while home.md has a quote (and the piece it comes from).
 const quote = top.quote && top.quoteTitle && top.quoteLink ? top : undefined;
+// A credential gets a number only when the introduction above points to it with a matching little number,
+// so the list never has a number that nothing refers to.
+const marked = (home.body?.match(/<sup>\s*\d+\s*<\/sup>/g) ?? []).length;
 const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
 ---
 
@@ -43,7 +46,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `
       }
     </div>
     <figure class="home-portrait">
-      <Portrait sizes="(max-width: 36rem) 20rem, 24rem" priority />
+      <Portrait sizes="(max-width: 36rem) calc(100vw - 2.5rem), 24rem" priority />
     </figure>
   </section>
 
@@ -53,7 +56,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text.trim()) ? text.trim() : `
         <ol>
           {top.credentials.map((item, index) => (
             <li>
-              <sup>{index + 1}</sup>
+              {index < marked ? <sup>{index + 1}</sup> : <sup class="unmarked" aria-hidden="true">0</sup>}
               <span>
                 <span class="credential-label">{item.label}</span>, {sentence(item.text)}
               </span>

@@ -7,8 +7,10 @@ interface Props {
   title: string;
   /** The picture shown before the video is played (a copy kept on this site; see src/pages/videos/thumbs). */
   thumb?: string;
+  /** Load the picture right away (for the first row of the page); the rest wait until they are near the screen. */
+  eager?: boolean;
 }
-const { id, start, title, thumb } = Astro.props;
+const { id, start, title, thumb, eager = false } = Astro.props;
 ---
 
 <!--
@@ -25,6 +27,6 @@ const { id, start, title, thumb } = Astro.props;
     rel="noopener"
     aria-label={`Play video: ${title}`}
   >
-    {thumb && <img src={thumb} alt="" width="640" height="360" loading="lazy" decoding="async" />}
+    {thumb && <img src={thumb} alt="" width="640" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
   </a>
 </div>

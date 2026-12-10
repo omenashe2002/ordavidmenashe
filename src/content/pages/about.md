@@ -15,11 +15,11 @@ Each week I write a newsletter, [*If Only I Knew*](/writing/newsletter/), on wha
 
 ## Practice
 
-Since September I have been a law clerk at the Wyoming Stable Token Commission, supporting the legal and compliance frameworks for the Frontier (FRNT) Token, the first fiat-backed, fully reserved stable token issued by a U.S. public entity. In January I will join the DeFi Education Fund as its legal extern, supporting its DeFi policy research and regulatory advocacy before Congress and federal agencies, and I will advise early-stage entrepreneurs, nonprofits, and social ventures in Fordham’s Entrepreneurial Law Clinic.
+Since September 2026 I have been a law clerk at the Wyoming Stable Token Commission, supporting the legal and compliance frameworks for the Frontier (FRNT) Token, the first fiat-backed, fully reserved stable token issued by a U.S. public entity. In January 2027 I will join the DeFi Education Fund as its legal extern, supporting its DeFi policy research and regulatory advocacy before Congress and federal agencies, and I will advise early-stage entrepreneurs, nonprofits, and social ventures in Fordham’s Entrepreneurial Law Clinic.
 
 ## Legal AI
 
-I founded Legal IQ and prototyped an AI-powered legal compliance platform for early-stage startups. This past summer, as a law clerk at Fidelity National Financial, I drafted research memoranda for in-house counsel on title insurance claims and developed AI-assisted research and document analysis workflows that reduced review time by approximately 83%. I am now Fordham’s student ambassador for Harvey, the legal AI platform, and I hold Harvey’s Legal Engineering Certificate. I have also been a product advisor and growth fellow at Cubby Law, an AI-powered study tool, and a research assistant to Professor Aniket Kesari, building datasets for a computational analysis of judicial speaking patterns in federal appellate oral arguments.
+I founded Legal IQ and prototyped an AI-powered legal compliance platform for early-stage startups. In summer 2026, as a law clerk at Fidelity National Financial, I drafted research memoranda for in-house counsel on title insurance claims. I am now Fordham’s student ambassador for Harvey, the legal AI platform, and I hold Harvey’s Legal Engineering Certificate. I have also been a product advisor and growth fellow at Cubby Law, an AI-powered study tool, and a research assistant to Professor Aniket Kesari, building datasets for a computational analysis of judicial speaking patterns in federal appellate oral arguments.
 
 ## Education
 
