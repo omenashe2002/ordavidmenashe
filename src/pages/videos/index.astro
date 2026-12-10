@@ -25,9 +25,9 @@ const grouped = groups.some((group) => group.name !== '');
 const Heading = grouped ? 'h3' : 'h2';
 ---
 
-<BaseLayout title="Videos" description="Videos on digital assets, AI, and law, picked by Or Menashe." wide searchKind="Videos">
+<BaseLayout title="Recommended viewing" description="Videos on digital assets, AI, and law that Or Menashe recommends." wide searchKind="Videos">
   <div class="videos-page">
-    <h1>Videos</h1>
+    <h1>Recommended viewing</h1>
     {Intro && <div class="lead videos-lead"><Intro /></div>}
     {
       groups.length === 0 && <p class="placeholder">Videos will appear here.</p>
@@ -41,11 +41,11 @@ const Heading = grouped ? 'h3' : 'h2';
             </h2>
           )}
           <ol class="video-grid">
-            {group.items.map((video) => {
+            {group.items.map((video, position) => {
               const { id, start } = parseYouTube(video.data.url)!;
               return (
                 <li class="video-card">
-                  <VideoPlayer id={id} start={start} title={video.data.title} thumb={`/videos/thumbs/${id}.jpg`} />
+                  <VideoPlayer id={id} start={start} title={video.data.title} thumb={`/videos/thumbs/${id}.jpg`} eager={index === 0 && position < 3} />
                   <p class="video-credit meta">
                     {video.data.credit ? (
                       video.data.credit

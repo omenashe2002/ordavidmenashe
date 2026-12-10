@@ -47,8 +47,8 @@ const date = (post: Post | Issue) => post.data.date.toISOString().slice(0, 10);
         <article class="issue-entry">
           <p class="meta">
             <time datetime={date(post)}>{formatDate(post.data.date)}</time><br />
-            {readingMinutes(post.body)} min read<br />
-            {post.data.tags.join(' · ')}
+            {readingMinutes(post.body)} min read{post.data.tags.length > 0 && <br />}
+            {post.data.tags.length > 0 && post.data.tags.join(' · ')}
           </p>
           <div class="issue-entry-main">
             <Heading>

@@ -33,10 +33,10 @@ export async function GET() {
     const page = await getEntry('pages', id);
     if (page) previews[address] = { title: page.data.title, description: page.data.description, label: 'Page' };
   }
-  previews['/writing/'] = { title: 'Writing', description: 'Articles and a weekly newsletter on digital assets, DeFi, AI, and law.', label: 'Section' };
-  previews['/videos/'] = { title: 'Videos', description: 'Videos on digital assets, AI, and law, picked by Or Menashe.', label: 'Section' };
+  previews['/writing/'] = { title: 'Writing', description: `Articles and a ${SITE.cadence} newsletter on digital assets, DeFi, AI, and law.`, label: 'Section' };
+  previews['/videos/'] = { title: 'Recommended viewing', description: 'Videos on digital assets, AI, and law that Or Menashe recommends.', label: 'Section' };
   previews['/contact/'] = { title: 'Contact', description: 'How to reach Or Menashe.', label: 'Page' };
-  previews['/writing/newsletter/'] = { title: SITE.newsletterName, description: 'A weekly newsletter by Or Menashe on what is changing in law, AI, crypto and business, and what to do about it.', label: 'Section' };
+  previews['/writing/newsletter/'] = { title: SITE.newsletterName, description: `A ${SITE.cadence} newsletter by Or Menashe on what is changing in law, AI, crypto and business, and what to do about it.`, label: 'Section' };
 
   return new Response(JSON.stringify(previews), { headers: { 'Content-Type': 'application/json' } });
 }

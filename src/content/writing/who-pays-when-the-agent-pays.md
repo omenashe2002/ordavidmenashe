@@ -1,31 +1,32 @@
 ---
 title: "Who Pays When the Agent Pays?"
-date: 2026-10-31
+date: 2026-11-01
 description: "The Agentic Liability Channeling Framework (ALCF) for hijacked AI agents: who bears the loss when an AI agent is tricked into paying the wrong party, and how a bond, an attestation and an insurance pool fix it."
 tags: [Law, Crypto, AI]
 featured: true
+format: "Paper, video, and interactive simulator"
 note: "This submission won first place in the 2nd Paul Hastings Fintech Crypto Legal Hackathon."
 subtitle: "The Agentic Liability Channeling Framework for Hijacked AI Agents"
 byline: "Or David Menashe, Zach Zager & Jake Weintraub"
 kicker: "Paul Hastings Fintech Crypto Legal Hackathon · Team Agent of Register · November 2026"
-citation: "Or David Menashe, Zach Zager & Jake Weintraub, *Who Pays When the Agent Pays? The Agentic Liability Channeling Framework for Hijacked AI Agents* (Nov. 2026) (unpublished manuscript), https://ordavidmenashe.com/papers/who-pays-when-the-agent-pays/."
+citation: "Or David Menashe, Zach Zager & Jake Weintraub, *Who Pays When the Agent Pays? The Agentic Liability Channeling Framework for Hijacked AI Agents* (Nov. 2026) (unpublished manuscript), https://www.ordavidmenashe.com/papers/who-pays-when-the-agent-pays/."
 ---
 
 Written by Or David Menashe (Fordham Law), Zach Zager (Brooklyn Law), and Jake Weintraub (Brooklyn Law).
 
 **[Read the full paper, with its figures and an interactive simulator →](/papers/who-pays-when-the-agent-pays/)**
 
-<figure class="video-figure">
-<video controls preload="none" width="1280" height="720" poster="/video/who-pays-when-the-agent-pays-overview.jpg" aria-label="Video overview of the paper, Who Pays When AI Pays? (about ten minutes)">
-<source src="/video/who-pays-when-the-agent-pays-overview.mp4" type="video/mp4">
-Your browser cannot play this video. <a href="/video/who-pays-when-the-agent-pays-overview.mp4">Download it as an MP4 file</a>.
-</video>
-<figcaption>A ten-minute video overview of the paper, made with Gemini Notebook. The written summary follows, and the full paper is linked above.</figcaption>
-</figure>
-
 ## Executive Summary
 
 Commercial law assumes a human at the end of the liability chain. Payments law presumes a human behind every transfer and sorts each transaction as either authorized or unauthorized. In 2026, that assumption is degrading. In our hypothetical example below, Meridian Capital’s AI agent was told to pay $5 million on a confirmed trade. It read a forged confirmation and sent $40 million to an attacker. The transfer was authorized in form but unauthorized in substance, and no existing regime, whether Regulation E, UCC Article 4A, agency law, Uniform Electronic Transactions Act (UETA), or the GENIUS Act, addresses who bears that loss.
+
+<figure class="video-figure">
+<video controls preload="none" width="1280" height="720" poster="/video/overview-poster.png" aria-label="Video overview of the paper, Who Pays When the Agent Pays? (about ten minutes)">
+<source src="/video/who-pays-when-the-agent-pays-overview.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="/video/who-pays-when-the-agent-pays-overview.mp4">Download it as an MP4 file</a>.
+</video>
+<figcaption>A ten-minute video overview of the paper, made with Gemini Notebook. The written summary continues below, and the full paper is linked above.</figcaption>
+</figure>
 
 This paper proposes the Agentic Liability Channeling Framework (“ALCF”). Under the ALCF, liability begins with the product developer and flows to the User, and each can shield itself through reasonable ex ante conduct: clear disclosure and real controls for developers, and transaction limits and human verification for Users. Before an agent can transact, its User posts a bond with an Agentic Collateral Trustee sized to what the agent can reach, and the Trustee issues a Bond Attestation that the agent carries into every transaction, which is the ALCF’s answer to “know your agent.” Separately, the Trustee places the posted collateral in a vault or other investment vehicle tied to low- or no-risk, yield-paying instruments, with a portion of yield being used to fund the insurance pool. The Trustee screens the User, and the intermediary screens the payee. Intermediaries and counterparties are only liable where they fail to take reasonable action, knew or should have known they were dealing with a rogue agent, ignored the attestation, or took part in wrongdoing. Harmed parties are always paid. They collect first from the User’s bond, then from any party that failed a shield, jointly and severally. Where every party acted reasonably, a market-wide insurance pool pays the loss and restores the User’s bond. We propose that the Department of the Treasury administer the regime under an amendment to the GENIUS Act.
 

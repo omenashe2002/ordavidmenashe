@@ -33,7 +33,7 @@ const path = `/writing/newsletter/${issue.id}/`;
   searchKind="Newsletter"
   tags={issue.data.tags}
   image={`/og/newsletter/${issue.id}.png`}
-  imageAlt={`${issue.data.title}, from ${SITE.newsletterName}, the weekly newsletter by Or Menashe`}
+  imageAlt={`${issue.data.title}, from ${SITE.newsletterName}, the ${SITE.cadence} newsletter by Or Menashe`}
   structuredData={[articleSchema(issue, Astro.site!, path, `/og/newsletter/${issue.id}.png`), personSchema(Astro.site!)]}
   wide
 >

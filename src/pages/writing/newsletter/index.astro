@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostList from '../../../components/PostList.astro';
+import TypeFilter from '../../../components/TypeFilter.astro';
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import { getIssues } from '../../../lib/issues';
 import { SITE } from '../../../site';
@@ -14,18 +15,19 @@ const Intro = introPage?.body?.trim() ? (await render(introPage)).Content : unde
 
 <BaseLayout
   title={SITE.newsletterName}
-  description="A weekly newsletter by Or Menashe: what is changing in law, AI, crypto and business, what is at stake, and what you might actually do about it."
+  description={`A ${SITE.cadence} newsletter by Or Menashe: what is changing in law, AI, crypto and business, what is at stake, and what you might actually do about it.`}
   wide
 >
   <div class="newsletter-page">
     <section class="nl-intro">
       <div class="nl-intro-text">
-        <p class="meta">Weekly, on Mondays</p>
+        <p class="meta">{SITE.cadenceLine}</p>
         <h1>{SITE.newsletterName}</h1>
         {Intro && <div class="lead"><Intro /></div>}
       </div>
       <NewsletterSignup id="archive-signup" />
     </section>
+    <TypeFilter current="newsletter" />
     <div class="nl-issues">
       {
         issues.length > 0 ? (

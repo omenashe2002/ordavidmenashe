@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import TagFilter from '../../../components/TagFilter.astro';
+import TypeFilter from '../../../components/TypeFilter.astro';
+import { getPosts, MIN_POSTS_FOR_FILTER, tagsInUse } from '../../../lib/posts';
+
+const posts = await getPosts();
+const tags = tagsInUse(posts);
+---
+
+<BaseLayout title="Papers" description="Papers and notes on digital assets, DeFi, AI, and law by Or Menashe." wide>
+  <div class="writing-page">
+    <h1>Papers</h1>
+    <TypeFilter current="papers" />
+    {tags.length > 0 && posts.length >= MIN_POSTS_FOR_FILTER && <TagFilter tags={tags} />}
+    <section class="papers" aria-label="Papers">
+      {posts.length > 0 ? <PostList posts={posts} level={2} /> : <p class="placeholder">Papers will appear here.</p>}
+    </section>
+  </div>
+</BaseLayout>

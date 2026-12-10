@@ -1,7 +1,7 @@
 ---
 title: "Experience"
 description: "Where Or Menashe has studied and worked, and what he has written: Fordham Law, the Wyoming Stable Token Commission, Harvey, Fidelity National Financial, and more."
-updated: "November 2026"
+updated: "December 2026"
 groups:
   - heading: "Education"
     entries:
@@ -10,7 +10,7 @@ groups:
         place: "New York, NY"
         dates: "Expected May 2027"
         points:
-          - "Senior Notes Editor, Journal of Corporate and Financial Law (May 2026 to present): sole editor; oversee membership selection; administered the 2026 writing competition across 197 submissions and 25 graders; supervise five student note writers through publication."
+          - "Senior Notes Editor, Fordham Journal of Corporate and Financial Law (May 2026 to present): sole Senior Notes Editor; oversee membership selection; administered the 2026 writing competition across 197 submissions and 25 graders; supervise five student note writers through publication."
           - "Activities: Dispute Resolution Society, 3L Competition Team; Blockchain and Regulatory Symposium Organizer."
           - "Relevant coursework: Corporations, Corporate Finance, Securities Regulation, Securitization, Global Capital Markets and Governance, Commercial Finance (Secured Transactions), Regulation of Financial Institutions, Bankruptcy, Income Tax, Advanced Blockchain, Smart Contracts, and DeFi."
       - name: "University of Maryland"
@@ -34,11 +34,11 @@ groups:
       - name: "Wyoming Stable Token Commission"
         role: "Law Clerk"
         place: "Remote"
-        dates: "September 2026 to present"
+        dates: "September 2026 to December 2026"
         points:
-          - "Support legal and compliance frameworks for the Frontier (FRNT) Token, the first fiat-backed, fully reserved stable token issued by a U.S. public entity."
-          - "Draft legal memoranda for the Commission on blockchain infrastructure and regulatory compliance matters."
-          - "Proof-check draft bills; review and edit know-your-business (KYB) onboarding forms."
+          - "Advised Commission leadership on the legal framework for the Frontier (FRNT) Token, the first fiat-backed, fully reserved stable token issued by a U.S. public entity: sovereign immunity, Bank Secrecy Act and money services business obligations, KYC/AML, and state-law liability."
+          - "Translated smart contract and cross-chain infrastructure (vaulting, yield distribution, oracle layers) into legal characterizations such as custodial versus non-custodial, working with the Commission’s technical and security leads."
+          - "Supported compliance vendor procurement and a direct-to-consumer launch by researching KYC/KYB and data storage standards and sandbox-testing the procurement portal."
       - name: "Harvey AI"
         role: "Student Ambassador"
         place: "New York, NY"
@@ -51,7 +51,6 @@ groups:
         dates: "May 2026 to August 2026"
         points:
           - "Drafted 20+ research memoranda for in-house counsel at a Fortune 500 title insurer on coverage, lien priority, and chain of title in claims valued at up to $10M."
-          - "Developed AI-assisted research and document analysis workflows that reduced review time by approximately 83%."
       - name: "Cubby Law"
         role: "Product Advisor and Growth Fellow"
         place: "New York, NY"
@@ -75,7 +74,7 @@ groups:
       - name: "Who Pays When the Agent Pays?"
         href: "/writing/who-pays-when-the-agent-pays/"
         role: "With Zach Zager and Jake Weintraub. First place, 2nd Paul Hastings Fintech Crypto Legal Hackathon"
-        dates: "October 2026"
+        dates: "November 2026"
         points:
           - "Proposes the Agentic Liability Channeling Framework: who bears the loss when an AI agent is tricked into paying the wrong party, and how a bond, an attestation and an insurance pool fix it."
       - name: "Registered Agents of the DAO"

@@ -23,7 +23,8 @@ const isCurrent = (href: string) => href === current;
           ))
         }
         <li class="search-item">
-          <button class="search-open" type="button" data-search-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+          <button class="search-open" type="button" data-search-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Search">
+            <svg class="search-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
             <span class="search-label">Search</span><kbd class="search-key" aria-hidden="true">Ctrl K</kbd>
           </button>
         </li>

@@ -20,7 +20,16 @@ export const SITE = {
   // form address from your newsletter service (it starts with https://). Leave the two quotation marks empty
   // to hide them. See HOW-TO-UPDATE.md.
   newsletter: 'https://buttondown.com/api/emails/embed-subscribe/ordavid',
+  // How often the newsletter comes out. These two lines are used on every page that says so (the signup forms, the newsletter
+  // page, link previews), so a change of schedule is made here once. Words in your own pages (About, Now, ...) are written there.
+  cadence: 'weekly',
+  cadenceLine: 'Weekly, on Mondays',
   linkedin: 'https://www.linkedin.com/in/ordavidmenashe',
+  // More places to find you. Each is shown in the footer only when it holds a full address (starting with https://).
+  // Up to three links shown as "Start here" at the top of the Writing page: { label: 'Title of the piece', href: '/writing/the-file-name/' }. Leave empty to hide the block.
+  startHere: [] as { label: string; href: string }[],
+  x: '',
+  ssrn: '',
   disclaimer:
     'This site is personal commentary. It is not legal advice and does not reflect the views of any employer or institution.',
 };
@@ -28,7 +37,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Writing', href: '/writing/' },
   { label: 'Newsletter', href: '/writing/newsletter/' },
-  { label: 'Videos', href: '/videos/' },
+  { label: 'Experience', href: '/experience/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];

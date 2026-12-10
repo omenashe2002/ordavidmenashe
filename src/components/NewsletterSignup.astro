@@ -7,7 +7,7 @@ interface Props {
   /** The sentence above the form. */
   blurb?: string;
 }
-const { id = 'signup', blurb = `${SITE.newsletterName}, the weekly newsletter, by email. Free, and you can unsubscribe at any time.` } = Astro.props;
+const { id = 'signup', blurb = `${SITE.newsletterName}, the ${SITE.cadence} newsletter, by email. Free, and you can unsubscribe at any time.` } = Astro.props;
 // The form is shown only once a newsletter service's form address has been added in src/site.ts.
 const action = SITE.newsletter.trim() || undefined;
 ---
@@ -26,6 +26,7 @@ const action = SITE.newsletter.trim() || undefined;
       </form>
       <p class="signup-message" id={`${id}-message`} data-signup-message role="status" />
       <p class="signup-retry"><button class="text-button" type="button" data-signup-retry hidden>Use a different address</button></p>
+      <p class="signup-privacy">Your email is used only to send the newsletter. Sent via Buttondown.</p>
       <p class="signup-note" data-signup-note>A confirmation page opens in a new tab, and you will get an email to confirm your address.</p>
     </section>
   )

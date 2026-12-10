@@ -107,10 +107,10 @@ export async function shareCard(options: {
 }
 
 /** Draws a card to a PNG. If the text contains a character the card's font does not have, this throws, so callers can fall back. */
-async function render(card: Node, fonts: Parameters<typeof satori>[1]['fonts']): Promise<Buffer> {
+async function render(card: Node, fonts: Parameters<typeof satori>[1]['fonts'], width = WIDTH, height = HEIGHT): Promise<Buffer> {
   const svg = await satori(card as unknown as Parameters<typeof satori>[0], {
-    width: WIDTH,
-    height: HEIGHT,
+    width,
+    height,
     fonts,
     // satori calls this for any character the loaded fonts lack; stopping here avoids a card full of empty boxes.
     loadAdditionalAsset: async (_language: string, segment: string) => {
@@ -132,4 +132,21 @@ export async function generalCard(): Promise<Buffer> {
     el('img', abs({ right: 96, top: 66, width: 384, height: 498, objectFit: 'cover' }), undefined, { src: wide, width: 384, height: 498 }),
   ]);
   return render(card, fonts);
+}
+
+/**
+ * The picture a video shows before it is played: a plain title card in the site's type (no photograph), 1280 by 720.
+ * It is drawn while the site is built, so it needs no image file and is small.
+ */
+export async function videoPoster(options: { kicker: string; title: string; line: string; credit: string }): Promise<Buffer> {
+  const { fonts } = await resources();
+  const card = el('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 1280, height: 720, background: PAPER, padding: '72px 96px 64px', fontFamily: SERIF }, [
+    el('div', { fontFamily: SANS, fontSize: 26, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: COBALT }, options.kicker),
+    el('div', { display: 'flex', flexDirection: 'column' }, [
+      el('div', { fontSize: titleSize(options.title) + 8, fontWeight: 400, lineHeight: 1.08, letterSpacing: '-0.02em', color: INK, maxWidth: 1000 }, options.title),
+      el('div', { marginTop: 28, fontSize: 36, fontStyle: 'italic', color: MUTED }, options.line),
+    ]),
+    el('div', { display: 'flex', borderTop: `2px solid ${INK}`, paddingTop: 22, fontFamily: SANS, fontSize: 24, fontWeight: 500, color: MUTED }, options.credit),
+  ]);
+  return render(card, fonts, 1280, 720);
 }

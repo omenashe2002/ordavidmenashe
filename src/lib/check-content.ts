@@ -44,10 +44,10 @@ function checkDate(file: string, raw: string) {
 
 /** The settings each kind of file understands, in the order they are usually written. */
 const KNOWN_SETTINGS: Record<string, string[]> = {
-  writing: ['title', 'date', 'description', 'tags', 'draft', 'featured', 'kicker', 'note', 'subtitle', 'byline', 'status', 'draftDate', 'updatedDate', 'citation', 'pdf', 'ssrn'],
+  writing: ['title', 'date', 'description', 'tags', 'draft', 'featured', 'kicker', 'note', 'subtitle', 'byline', 'format', 'cardLabel', 'status', 'draftDate', 'updatedDate', 'citation', 'pdf', 'ssrn'],
   newsletter: ['title', 'date', 'description', 'issue', 'tags', 'draft'],
   videos: ['title', 'date', 'url', 'description', 'credit', 'group', 'draft'],
-  pages: ['title', 'description', 'startShort', 'updated', 'eyebrow', 'headline', 'buttonText', 'buttonLink', 'linkText', 'linkLink', 'credentials', 'groups', 'details', 'quote', 'quoteTitle', 'quoteLink', 'quoteDate'],
+  pages: ['title', 'description', 'startShort', 'updated', 'eyebrow', 'headline', 'buttonText', 'buttonLink', 'linkText', 'linkLink', 'thirdText', 'thirdLink', 'recognition', 'credentials', 'groups', 'details', 'quote', 'quoteTitle', 'quoteLink', 'quoteDate'],
 };
 
 /** How many single-letter changes turn one word into another (for "Did you mean ...?"). */
@@ -192,6 +192,9 @@ export function checkContentFolder(folder: string) {
     if (path.basename(root) === 'writing' && /^newsletter(\/|\.md$)/i.test(path.relative(root, file).replace(/\\/g, '/'))) {
       fail(file, 'The name "newsletter" is used by the weekly newsletter section, so an article cannot have it. Rename the file, for example "newsletter-notes.md".');
     }
+    if (path.basename(root) === 'writing' && /^(papers|tag)(\/|\.md$)/i.test(path.relative(root, file).replace(/\\/g, '/'))) {
+      fail(file, 'The names "papers" and "tag" are used by the Writing page filters, so an article cannot have them. Rename the file, for example "papers-notes.md".');
+    }
     const lines = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/);
     if (lines[0]?.trim() !== '---') fail(file, 'The first line of the file must be three dashes (---), which open the settings block.');
     const end = lines.findIndex((line, i) => i > 0 && line.trim() === '---');
@@ -214,7 +217,7 @@ export function checkContentFolder(folder: string) {
         }
         written.add(first);
       }
-      const setting = /^(title|description|date|draftDate|updatedDate|kicker|note|subtitle|byline|quote|quoteTitle|quoteLink|quoteDate|credit|group|citation|eyebrow|headline|buttonText|buttonLink|linkText|linkLink|updated):\s*(.*)$/.exec(line);
+      const setting = /^(title|description|date|draftDate|updatedDate|kicker|note|subtitle|byline|format|cardLabel|quote|quoteTitle|quoteLink|quoteDate|credit|group|citation|eyebrow|headline|buttonText|buttonLink|linkText|linkLink|updated):\s*(.*)$/.exec(line);
       if (!setting) continue;
       const [, key, value] = setting;
       if (key === 'citation') {
@@ -226,7 +229,7 @@ export function checkContentFolder(folder: string) {
         }
       }
       if (['date', 'draftDate', 'updatedDate'].includes(key)) checkDate(file, value);
-      else if (['credit', 'group', 'citation', 'kicker', 'note', 'subtitle', 'byline'].includes(key) && value.trim() === '') {
+      else if (['credit', 'group', 'citation', 'kicker', 'note', 'subtitle', 'byline', 'format', 'cardLabel'].includes(key) && value.trim() === '') {
         fail(file, `The ${key} line is empty. Put the words between quotation marks, or delete the whole ${key} line.`);
       } else if (quotationProblem(value) === 'double') {
         fail(file, `The ${key} has a quotation mark inside its quotation marks. Use curly quotes inside (\u201clike this\u201d), or wrap the whole ${key} in single quotation marks.`);
@@ -249,7 +252,7 @@ export function checkContentFolder(folder: string) {
 }
 
 const CONTENT_FOLDERS = new Set(['writing', 'newsletter', 'videos', 'pages']);
-const ALLOWED_TOP_LEVEL_MARKDOWN = new Set(['readme.md', 'how-to-update.md']);
+const ALLOWED_TOP_LEVEL_MARKDOWN = new Set(['readme.md', 'how-to-update.md', 'draft-copy.md']);
 
 /** Stops the build when an article or video was saved somewhere the site never looks. */
 export function checkContentPlaces() {

@@ -397,7 +397,18 @@ h1 {
     flex-basis: 100%;
   }
   .site-header ul {
-    column-gap: clamp(0.8rem, 3.5vw, 1.625rem);
+    column-gap: clamp(0.5rem, 2.2vw, 1.625rem);
+  }
+  /* Five links, the longest being Experience, fit on one line only at this size. */
+  .site-header nav a {
+    position: relative;
+    font-size: 0.8125rem;
+  }
+  /* The tappable area is 44px tall even though the words are smaller. */
+  .site-header nav a::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.25rem;
   }
   /* The search link sits beside the name, so all the menu links fit on one line below it. */
   .search-item {
@@ -683,6 +694,7 @@ h1 {
   color: var(--bg);
 }
 .signup-note,
+.signup-privacy,
 .signup-message {
   margin: 0;
   font-family: var(--font-ui);
@@ -1149,13 +1161,31 @@ h1 {
   margin: 0;
   font-size: 1.25rem;
 }
-.home-links a:first-child {
-  font-weight: 500;
+.home-links {
+  align-items: center;
 }
-.home-links a + a {
+/* The one filled button on the page. It uses the band color, which has enough contrast with white in both themes. */
+.home-links a.home-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  background: var(--band);
+  color: var(--on);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.home-links a.home-button:hover {
+  background: color-mix(in srgb, var(--band) 82%, #000);
+  color: var(--on);
+}
+.home-links a:not(.home-button) {
   color: var(--text);
 }
-.home-links a + a:hover {
+.home-links a:not(.home-button):hover {
   color: var(--accent);
 }
 .home-portrait {
@@ -1197,6 +1227,10 @@ h1 {
 .credentials sup {
   color: var(--accent2);
   line-height: 1.9;
+}
+/* A credential the introduction does not point to keeps its place in the grid but shows no number. */
+.credentials sup.unmarked {
+  visibility: hidden;
 }
 .credential-label {
   font-variant-caps: small-caps;
@@ -2399,9 +2433,24 @@ h1 {
   font-family: var(--font-ui);
   font-size: var(--step--2);
 }
+.search-icon {
+  display: none;
+}
 @media (max-width: 40rem) {
-  .search-key {
-    display: none; /* only the word Search on a phone */
+  .search-key,
+  .search-label {
+    display: none; /* a magnifying-glass button on a phone; its name for screen readers is Search */
+  }
+  .search-icon {
+    display: block;
+  }
+  .search-open {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-bottom: 0;
   }
 }
 /* ------------------------------------------------------------------
@@ -2872,5 +2921,139 @@ h1 {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Footer links are at least 44px tall to tap on a phone. */
+@media (max-width: 40rem) {
+  .site-footer .footer-links {
+    gap: 0;
+  }
+  .site-footer .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* The recognitions: a quiet row of small capitals between the introduction and the selected writing. */
+.recognition {
+  margin-top: 1.25rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.recognition ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+.recognition a {
+  color: var(--text);
+}
+.recognition a:hover {
+  color: var(--accent);
+}
+
+/* The three issues before the featured one, as dates and titles. */
+.home-issues {
+  margin-top: 1.5rem;
+}
+.home-issues p {
+  margin: 0 0 0.25rem;
+}
+.home-issues ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-issues li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding: 0.375rem 0;
+  border-top: 1px solid var(--rule);
+}
+.home-issues time {
+  flex: 0 0 8.5rem;
+}
+.home-issues a {
+  flex: 1 1 12rem;
+  color: var(--text);
+}
+.home-issues a:hover {
+  color: var(--accent);
+}
+
+/* The portrait: a hairline frame; slightly dimmed in dark mode so it does not glare; and on a phone, no taller than 280px. */
+.home-portrait img {
+  border: 1px solid var(--rule);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.home-portrait, .about-aside) img {
+    filter: brightness(0.88);
+  }
+}
+:root[data-theme='dark'] :is(.home-portrait, .about-aside) img {
+  filter: brightness(0.88);
+}
+@media (max-width: 47.99rem) {
+  .home-portrait {
+    flex-basis: 100%;
+  }
+  .home-portrait img {
+    aspect-ratio: auto;
+    height: 17.5rem;
+    object-position: 50% 0;
+  }
+}
+
+/* When the date, reading time and topics wrap on a phone, a dot at the start of a line looks like a mistake, so the dots are dropped there. */
+@media (max-width: 40rem) {
+  .masthead .meta {
+    gap: 0 1rem;
+  }
+  .masthead .meta > * + *::before {
+    content: none;
+  }
+}
+
+/* The optional "Start here" links at the top of the Writing page. */
+.start-here {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+/* The Download link is an <a> that looks like the Print button. */
+a.outline-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* On a narrow screen the portrait comes first on the About page, small, above the opening paragraph. */
+@media (max-width: 54rem) {
+  .about-aside {
+    display: contents;
+  }
+  .about-aside .portrait {
+    order: -1;
+    flex: 0 0 100%;
+  }
+  .about-aside .portrait picture {
+    width: 10rem;
+  }
+  .about-aside .now,
+  .about-aside .about-interests {
+    flex: 1 1 100%;
   }
 }
