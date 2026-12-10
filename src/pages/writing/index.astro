@@ -1,36 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Entry from '../../components/Entry.astro';
-import PostList from '../../components/PostList.astro';
 import TagFilter from '../../components/TagFilter.astro';
-import { getPosts, MIN_POSTS_FOR_FILTER, tagsInUse } from '../../lib/posts';
+import TypeFilter from '../../components/TypeFilter.astro';
+import { formatDate, getPosts, MIN_POSTS_FOR_FILTER, tagsInUse } from '../../lib/posts';
 import { getIssues } from '../../lib/issues';
 import { SITE } from '../../site';
 
 const posts = await getPosts();
 const issues = await getIssues();
 const tags = tagsInUse(posts);
+// The featured papers are shown first, as large panels. Everything else is one list, newest first, each line labeled with its type.
+const featured = posts.filter((post) => post.data.featured);
+const rest = [
+  ...posts.filter((post) => !post.data.featured).map((post) => ({ kind: 'Paper', href: `/writing/${post.id}/`, data: post.data })),
+  ...issues.map((issue) => ({ kind: 'Newsletter', href: `/writing/newsletter/${issue.id}/`, data: issue.data })),
+].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<BaseLayout title="Writing" description={`Articles, and the weekly newsletter ${SITE.newsletterName}, on digital assets, DeFi, AI, and law by Or Menashe.`} wide>
+<BaseLayout title="Writing" description={`Articles, and the ${SITE.cadence} newsletter ${SITE.newsletterName}, on digital assets, DeFi, AI, and law by Or Menashe.`} wide>
   <div class="writing-page">
     <h1>Writing</h1>
-    <p class="page-subtitle">Papers and notes, and the weekly newsletter.</p>
+    <p class="page-subtitle">Papers and notes, and the {SITE.cadence} newsletter.</p>
+    <TypeFilter current="all" />
     {tags.length > 0 && posts.length >= MIN_POSTS_FOR_FILTER && <TagFilter tags={tags} />}
-    <section class="papers" aria-labelledby="papers-title">
-      <h2 class="section-head section-rule" id="papers-title">Papers</h2>
-      {posts.length > 0 ? posts.map((post) => <Entry post={post} />) : <p class="placeholder">Articles will appear here.</p>}
-    </section>
     {
-      issues.length > 0 && (
-        <section class="newsletter-section" aria-labelledby="newsletter-section">
-          <div class="section-bar">
-            <h2 class="section-head" id="newsletter-section">{SITE.newsletterName}</h2>
-            <a class="more-italic" href="/writing/newsletter/">All issues <span aria-hidden="true">&rarr;</span></a>
-          </div>
-          <PostList posts={issues.slice(0, 6)} basePath="/writing/newsletter/" variant="row" />
+      featured.length > 0 && (
+        <section class="papers" aria-labelledby="featured-title">
+          <h2 class="section-head section-rule" id="featured-title">Featured</h2>
+          {featured.map((post) => <Entry post={post} />)}
         </section>
       )
     }
+    {
+      rest.length > 0 && (
+        <section class="newsletter-section" aria-labelledby="all-writing-title">
+          <h2 class="section-head section-rule" id="all-writing-title">{featured.length > 0 ? 'More writing' : 'All writing'}</h2>
+          <ul class="issue-rows" data-pagefind-ignore>
+            {rest.map((item) => (
+              <li>
+                <a class="issue-row" href={item.href}>
+                  <span class="issue-row-date meta">
+                    <time datetime={item.data.date.toISOString().slice(0, 10)}>{formatDate(item.data.date)}</time>
+                  </span>
+                  <span class="issue-row-title">{item.data.title}</span>
+                  <span class="meta">{[item.kind, ...item.data.tags].join(' \u00b7 ')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {featured.length === 0 && rest.length === 0 && <p class="placeholder">Articles will appear here.</p>}
   </div>
 </BaseLayout>

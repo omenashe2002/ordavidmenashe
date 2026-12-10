@@ -11,7 +11,7 @@ const { groups = [], details = [], updated } = page.data;
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description} wide menuPath="/about/" structuredData={[personSchema(Astro.site!)]}>
+<BaseLayout title={page.data.title} description={page.data.description} wide structuredData={[personSchema(Astro.site!)]}>
   <div class="experience-page">
     <div class="xp-head">
       <div class="xp-head-text">

@@ -192,6 +192,9 @@ export function checkContentFolder(folder: string) {
     if (path.basename(root) === 'writing' && /^newsletter(\/|\.md$)/i.test(path.relative(root, file).replace(/\\/g, '/'))) {
       fail(file, 'The name "newsletter" is used by the weekly newsletter section, so an article cannot have it. Rename the file, for example "newsletter-notes.md".');
     }
+    if (path.basename(root) === 'writing' && /^(papers|tag)(\/|\.md$)/i.test(path.relative(root, file).replace(/\\/g, '/'))) {
+      fail(file, 'The names "papers" and "tag" are used by the Writing page filters, so an article cannot have them. Rename the file, for example "papers-notes.md".');
+    }
     const lines = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/);
     if (lines[0]?.trim() !== '---') fail(file, 'The first line of the file must be three dashes (---), which open the settings block.');
     const end = lines.findIndex((line, i) => i > 0 && line.trim() === '---');

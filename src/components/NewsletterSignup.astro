@@ -7,7 +7,7 @@ interface Props {
   /** The sentence above the form. */
   blurb?: string;
 }
-const { id = 'signup', blurb = `${SITE.newsletterName}, the weekly newsletter, by email. Free, and you can unsubscribe at any time.` } = Astro.props;
+const { id = 'signup', blurb = `${SITE.newsletterName}, the ${SITE.cadence} newsletter, by email. Free, and you can unsubscribe at any time.` } = Astro.props;
 // The form is shown only once a newsletter service's form address has been added in src/site.ts.
 const action = SITE.newsletter.trim() || undefined;
 ---

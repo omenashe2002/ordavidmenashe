@@ -7,12 +7,11 @@ const year = new Date().getFullYear();
 // The Now link is shown only while there is a Now page (src/content/pages/now.md with items in it).
 const now = await getEntry('pages', 'now');
 const hasNow = Boolean(now?.body?.trim());
-// The menu items split over two columns, as in the design: the first four, then Contact with the other pages.
-const mainPages = NAV.filter((item) => item.href !== '/contact/');
+// The menu items split over two columns: the main pages, then the smaller ones (Now, Recommended viewing, Colophon).
+const mainPages = NAV;
 const morePages = [
-  ...NAV.filter((item) => item.href === '/contact/'),
-  { label: 'Experience', href: '/experience/' },
   ...(hasNow ? [{ label: 'Now', href: '/now/' }] : []),
+  { label: 'Recommended viewing', href: '/videos/' },
   { label: 'Colophon', href: '/colophon/' },
 ];
 ---
@@ -37,6 +36,8 @@ const morePages = [
       <ul class="footer-links">
         <li><a href={`mailto:${SITE.email}`}>Email</a></li>
         <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
+        {SITE.x.trim() && <li><a href={SITE.x} rel="noopener">X</a></li>}
+        {SITE.ssrn.trim() && <li><a href={SITE.ssrn} rel="noopener">SSRN</a></li>}
         <li><a href="/rss.xml">RSS</a></li>
       </ul>
     </nav>
