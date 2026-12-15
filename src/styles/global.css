@@ -899,6 +899,9 @@ h1 {
   border-bottom: 1px solid var(--rule);
   text-align: left;
 }
+.prose td {
+  vertical-align: top; /* short cells line up with the first line of a tall row */
+}
 /* Small capitals in legal citations (converted from Word) */
 .prose .smallcaps {
   font-variant-caps: small-caps;
