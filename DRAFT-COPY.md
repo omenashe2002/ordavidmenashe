@@ -15,6 +15,8 @@ Everything here was written by Claude, not by you. Each item is also marked in i
 | 9 | Card labels | "Paper, video, and interactive simulator" (hackathon, from your brief) and "Law review note" (DAO card, from your brief) | Live |
 | 10 | Experience, Wyoming entry | Rewritten with the three bullets from your resume, in the past tense, because the clerkship ended in December | Live |
 | 11 | Experience, Resume PDF (`public/Or-Menashe-Resume.pdf`) | Rebuilt from your resume with your address, phone and school email left out, and the two fixes from your brief ("Fordham Journal...", "sole Senior Notes Editor") | Live |
+| 12 | Newsletter issue 2026-12-15 "No Questions Asked", the one-sentence description (`src/content/newsletter/2026-12-15.md`) | "On one Thursday a law firm announced a merger and the FDIC said stablecoins are not insured. Both were about the same question: who can stop the exits, and who answers when people start to leave?" Shown under the title and in link previews. | Live |
+| 13 | Same issue, caption under the cover photo | "A crowd outside the American Union Bank on West 37th Street in New York during a run on the bank in the early 1930s." **The photo's credit and exact date are not known. Please send them and I will add a credit line.** | Live |
 
 ## The original "Legal AI" paragraph (item 3), to put back if you prefer it
 
