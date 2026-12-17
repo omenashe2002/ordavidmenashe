@@ -5,6 +5,7 @@ date: 2026-12-16
 description: "The GENIUS Act regulates what backs a stablecoin but not who inside the issuer decides what to hold, what to sell in a run, and whose coins to freeze. This paper proposes a board risk committee, annual board certification, a board-approved freeze policy, and ownership disclosure."
 tags: [Law, Crypto]
 draft: false
+featured: true
 kicker: "Written for Global Capital Markets and Governance, December 2026"
 pdf: "/Or-Menashe-Who-Decides.pdf"
 ---
