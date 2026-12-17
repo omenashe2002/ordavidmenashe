@@ -6,6 +6,7 @@ description: "The GENIUS Act regulates what backs a stablecoin but not who insid
 tags: [Law, Crypto]
 draft: false
 kicker: "Written for Global Capital Markets and Governance, December 2026"
+pdf: "/Or-Menashe-Who-Decides.pdf"
 ---
 
 ## Introduction
