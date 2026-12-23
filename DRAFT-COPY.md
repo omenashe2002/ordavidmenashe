@@ -21,6 +21,7 @@ Everything here was written by Claude, not by you. Each item is also marked in i
 | 15 | Same paper, the line above the title | "Written for Global Capital Markets and Governance, December 2026" (the cover page's professor name and exam number are left out) | Not live until merged |
 | 16 | Newsletter issue 2026-12-28 "Just Win", the one-sentence description (`src/content/newsletter/2026-12-28.md`) | "The Broncos keep winning games their numbers say they should lose. A look at what goes wrong when we chase a number instead of the thing it measures, from AI token counts to stablecoin volume to job applications." | Live |
 | 17 | Same issue, caption under the cover photo | "Bo Nix after the Broncos beat the Packers, 34-26." (read from the scoreboard in the photo; the photo's credit is not known) | Live |
+| 18 | Issue "Just Win", the two sentences after "27 coffee chats" | Light edit of your sentences: "...what matters is nothing more than the quality of the conversation and the network effect. What has worked for me is something I can’t quantify, but it is a quality that I can detect quickly in my chats." Your original is in the git history of `2026-12-28.md`. | Live |
 
 ## The original "Legal AI" paragraph (item 3), to put back if you prefer it
 
