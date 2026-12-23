@@ -19,6 +19,8 @@ Everything here was written by Claude, not by you. Each item is also marked in i
 | 13 | Same issue, caption under the cover photo | "A crowd outside the American Union Bank on West 37th Street in New York during a run on the bank in the early 1930s." **The photo's credit and exact date are not known. Please send them and I will add a credit line.** | Live |
 | 14 | Paper "Who Decides? Board Governance for Stablecoin Issuers", the one-sentence description (`src/content/writing/who-decides-board-governance-for-stablecoin-issuers.md`) | "The GENIUS Act regulates what backs a stablecoin but not who inside the issuer decides what to hold, what to sell in a run, and whose coins to freeze. This paper proposes a board risk committee, annual board certification, a board-approved freeze policy, and ownership disclosure." | Not live until merged |
 | 15 | Same paper, the line above the title | "Written for Global Capital Markets and Governance, December 2026" (the cover page's professor name and exam number are left out) | Not live until merged |
+| 16 | Newsletter issue 2026-12-28 "Just Win", the one-sentence description (`src/content/newsletter/2026-12-28.md`) | "The Broncos keep winning games their numbers say they should lose. A look at what goes wrong when we chase a number instead of the thing it measures, from AI token counts to stablecoin volume to job applications." | Live |
+| 17 | Same issue, caption under the cover photo | "Bo Nix after the Broncos beat the Packers, 34-26." (read from the scoreboard in the photo; the photo's credit is not known) | Live |
 
 ## The original "Legal AI" paragraph (item 3), to put back if you prefer it
 
